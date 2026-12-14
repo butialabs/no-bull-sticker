@@ -205,6 +205,22 @@ object Store {
         if (old.sound != s.sound) soundFile(old)?.delete()
     }
 
+    /** Versions up to 1.6.1 saved Opus files with wrong times. Returns whether any changed. */
+    @Synchronized
+    fun mendSounds(pack: String): Boolean {
+        var any = false
+        for (s in this[pack]?.stickers.orEmpty()) attempt {
+            val f = soundFile(s)?.takeIf { it.exists() } ?: return@attempt
+            val old = f.readBytes()
+            val new = Sound.mend(checkNotNull(s.sound) to old).second
+            if (new === old) return@attempt
+            val fresh = File(dir, "sound.new")
+            fresh.writeBytes(new)
+            if (fresh.renameTo(f)) any = true
+        }
+        return any
+    }
+
     private fun erase(s: Sticker) {
         file(s.id).delete()
         soundFile(s)?.delete()

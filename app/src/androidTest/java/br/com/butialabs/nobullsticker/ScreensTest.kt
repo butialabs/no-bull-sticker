@@ -7,11 +7,15 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
+import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
+import android.widget.VideoView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
@@ -23,6 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 
 /** Checks names, states and sizes through the accessibility tree. */
 @RunWith(AndroidJUnit4::class)
@@ -371,6 +376,51 @@ class ScreensTest {
         assertEquals(set, e.doc.border)
         ins.runOnMainSync { repeat(4) { e.step(false) } }
         assertEquals(Edge(), e.doc.border)
+    }
+
+    private fun video(v: View = a.window.decorView): VideoView? =
+        v as? VideoView ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { video(g.getChildAt(it)) } }
+
+    /** The sample has a key frame only every five seconds. */
+    @Test fun previewRepeatsTheChosenPart() {
+        val f = File(a.cacheDir, "gop5.mp4").apply { writeBytes(ins.context.assets.open("gop5.mp4").use { it.readBytes() }) }
+        lateinit var t: Trim
+        ins.runOnMainSync {
+            a.state.edit()
+            val e = (a.state.screens.last() as Screen.Edit).editor
+            t = Trim(e, Video(a, Uri.fromFile(f)))
+            t.sound = true
+            e.trim = t
+        }
+        SystemClock.sleep(3000)
+        for (by in listOf(3000, 4000)) {
+            ins.runOnMainSync { t.span.slide(by) }
+            SystemClock.sleep(1500)
+            val at = List(130) {
+                SystemClock.sleep(100)
+                var x = 0
+                ins.runOnMainSync { x = video()!!.currentPosition }
+                x
+            }
+            val part = "${t.span.from}..${t.span.to}: $at"
+            assertTrue("starts early $part", at.min() >= t.span.from - 250)
+            assertTrue("never gets to the end $part", at.max() >= t.span.to - 400)
+            assertTrue("goes past the end $part", at.max() <= t.span.to + 400)
+            assertTrue("doesn't repeat $part", at.zipWithNext().count { (x, y) -> y < x - 3000 } >= 2)
+        }
+        ins.runOnMainSync { t.cancel() }
+        SystemClock.sleep(500)
+    }
+
+    @Test fun sharingSaysTheSoundStays() {
+        val p = pack("Som", 3)
+        Store.setSound(p.id, p.stickers[0].id, Sound.pack(a, ShortArray(Sound.RATE) { (it % 100 * 80).toShort() }))
+        tap("Som")
+        tap(t(R.string.sticker_n, 1))
+        tap(t(R.string.share))
+        wait(t(R.string.share_silent_text)) { true }
+        assertTrue(wait(t(R.string.to_whatsapp)).isEnabled)
+        wait(t(R.string.share_silent))
     }
 
     @Test fun movesLayersWithoutDragging() {

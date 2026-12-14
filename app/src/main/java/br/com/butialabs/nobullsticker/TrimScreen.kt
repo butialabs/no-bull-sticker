@@ -58,6 +58,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -65,6 +66,7 @@ import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 class Span(val total: Int, shortest: Int, private val longest: Int) {
     private val shortest = min(shortest, total)
@@ -137,6 +139,20 @@ class Trim(val e: Editor, val video: Video) {
     }
 }
 
+/** [start] is where it last went back to. Being before [from] doesn't count: a player that lands early would never get out. */
+internal fun mustRewind(start: Int?, from: Int, to: Int, at: Int, playing: Boolean) = start != from || at >= to || !playing
+
+/** VideoView's own seekTo stops at the key frame before [ms]. */
+private suspend fun MediaPlayer.rewind(ms: Int) {
+    val there = CompletableDeferred<Unit>()
+    // Fails if the player was released, as when the app goes to the background.
+    runCatching {
+        setOnSeekCompleteListener { there.complete(Unit) }
+        seekTo(ms.toLong(), MediaPlayer.SEEK_CLOSEST)
+    }.onFailure { return }
+    withTimeoutOrNull(5000) { there.await() }
+}
+
 @Composable
 fun TrimScreen(t: Trim) {
     BackHandler { t.cancel() }
@@ -147,13 +163,22 @@ fun TrimScreen(t: Trim) {
         val v = if (t.sound) 1f else 0f
         runCatching { media?.setVolume(v, v) }
     }
-    LaunchedEffect(player, t.span.from, t.span.to) {
+    LaunchedEffect(media) {
         val p = player ?: return@LaunchedEffect
-        p.seekTo(t.span.from)
+        val m = media ?: return@LaunchedEffect
+        var start: Int? = null
         while (isActive) {
+            if (t.e.app.busy != null) {
+                if (p.isPlaying) p.pause()
+            } else {
+                val from = t.span.from
+                if (mustRewind(start, from, t.span.to, p.currentPosition, p.isPlaying)) {
+                    start = from
+                    m.rewind(from)
+                }
+                if (!p.isPlaying) p.start()
+            }
             delay(40)
-            if (p.currentPosition >= t.span.to || p.currentPosition < t.span.from - 400) p.seekTo(t.span.from)
-            if (!p.isPlaying) p.start()
         }
     }
     DisposableEffect(t) {
@@ -172,8 +197,8 @@ fun TrimScreen(t: Trim) {
                             setVideoURI(t.video.uri)
                             setOnPreparedListener {
                                 it.setVolume(0f, 0f)
-                                media = it
                                 player = this
+                                media = it
                             }
                             setOnErrorListener { _, _, _ -> true }
                         }

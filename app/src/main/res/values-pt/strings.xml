@@ -138,9 +138,12 @@
     <string name="whatsapp_few">O WhatsApp só aceita pacote com 3 figurinhas ou mais.</string>
     <string name="whatsapp_none">Não achei o WhatsApp neste celular. Mesmo assim dá pra mandar o pacote como arquivo.</string>
     <string name="whatsapp_ok">O pacote já está no WhatsApp.</string>
+    <string name="whatsapp_silent">O pacote entrou, mas este WhatsApp ainda não aceita sons de outros apps. Atualize o WhatsApp e adicione de novo.</string>
     <string name="whatsapp_no">O WhatsApp não aceitou o pacote.</string>
     <string name="share_pack">Compartilhar pacote</string>
     <string name="share">Compartilhar</string>
+    <string name="share_silent">Compartilhar sem som</string>
+    <string name="share_silent_text">Por aqui vai só a imagem. Pra ir com som, adicione o pacote ao WhatsApp e mande de lá.</string>
     <string name="to_gallery">Salvar na galeria</string>
     <string name="in_gallery">Salva na galeria.</string>
     <string name="edit_copy">Editar uma cópia</string>

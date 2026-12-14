@@ -180,6 +180,93 @@ class NewsTest {
         }
     }
 
+    @Test fun oddOpusIsRefused() {
+        if (!opus) return
+        for (ms in listOf(300, 1000, 1234, 9_900)) assertTrue("$ms", Sound.opusFits(Sound.pack(c, tone(ms)).second))
+        val b = Sound.pack(c, tone(2000)).second
+        // Puts the last page 21 ms ahead.
+        val page = String(b, Charsets.ISO_8859_1).lastIndexOf("OggS")
+        val time = (0..3).sumOf { (b[page + 6 + it].toInt() and 255) shl (8 * it) } + 1032
+        val odd = b.copyOf().also { o -> for (k in 0..3) o[page + 6 + k] = (time shr (8 * k)).toByte() }
+        assertFalse(Sound.opusFits(odd))
+        assertFalse(Sound.fits(c, "opus" to odd))
+        assertTrue(Sound.opusFits(Sound.opusMend(odd)!!))
+        assertFalse(Sound.opusFits(b.copyOf(b.size - 5)))
+        assertNull(Sound.opusMend(b.copyOf(b.size - 5)))
+        assertArrayEquals("nothing to repair", b, Sound.opusMend(b))
+        assertFalse(Sound.opusFits(ByteArray(200)))
+    }
+
+    @Test fun oldSoundsAreRepaired() {
+        if (!opus) return
+        val f = File(c.cacheDir, "raw")
+        Sound.encode(tone(1000), MediaFormat.MIMETYPE_AUDIO_OPUS, 32_000, android.media.MediaMuxer.OutputFormat.MUXER_OUTPUT_OGG, f)
+        val raw = f.readBytes()
+        assertFalse("Android's file has no end mark", Sound.opusFits(raw))
+        val p = Store.newPack("Antigo", false)
+        try {
+            Store.add(p.id, Webp.still(dot()), "opus" to raw)
+            val s = Store[p.id]!!.stickers[0]
+            val heard = c.getSharedPreferences("whatsapp", Context.MODE_PRIVATE)
+            heard.edit().putInt("heard/${p.id}", Store[p.id]!!.version).commit()
+            StickerProvider.prepare(c, Store[p.id]!!)
+            assertEquals(p.version + 2, Store[p.id]!!.version)
+            val new = Store.soundFile(s)!!.readBytes()
+            assertTrue(Sound.opusFits(new))
+            assertTrue(Sound.fits(c, "opus" to new))
+            val pcm = Sound.read(c, Uri.fromFile(Store.soundFile(s)))
+            assertTrue("${Sound.ms(pcm)}", Sound.ms(pcm) in 950..1050)
+            assertTrue(pcm.drop(9600).take(4800).maxOf { abs(it.toInt()) } > 2000)
+            assertFalse(Store.mendSounds(p.id))
+        } finally {
+            Store.removePack(p.id)
+        }
+    }
+
+    @Test fun noticesWhatsAppWithoutSounds() {
+        val p = packOf(false, 3, true)
+        val mute = packOf(false, 3)
+        try {
+            val root = Uri.parse("content://${StickerProvider.authority(c)}")
+            val old = arrayOf("sticker_file_name", "sticker_emoji", "sticker_accessibility_text")
+            fun ask(id: String, columns: Array<String>?) = c.contentResolver.query(Uri.withAppendedPath(root, "stickers/$id"), columns, null, null, null)!!.close()
+            fun now() = Store[p.id]!!
+
+            StickerProvider.prepare(c, now())
+            assertEquals("never read, so it's offered as new", p.version + 1, now().version)
+            assertFalse("nobody asked yet", StickerProvider.leftSilent(c, now()))
+            ask(p.id, null)
+            assertFalse(StickerProvider.leftSilent(c, now()))
+            ask(p.id, old)
+            assertTrue(StickerProvider.leftSilent(c, now()))
+            ask(p.id, old + "sticker_sound_file_name")
+            ask(p.id, old)
+            assertFalse(StickerProvider.leftSilent(c, now()))
+
+            val s = Store.soundFile(now().stickers[0])!!.name
+            c.contentResolver.openInputStream(Uri.withAppendedPath(root, "stickers_asset/${p.id}/$s"))!!.close()
+            val read = now().version
+            StickerProvider.prepare(c, now())
+            assertEquals("already read", read, now().version)
+
+            StickerProvider.prepare(c, mute)
+            ask(mute.id, old)
+            assertEquals(mute.version, Store[mute.id]!!.version)
+            assertFalse(StickerProvider.leftSilent(c, mute))
+        } finally {
+            Store.removePacks(setOf(p.id, mute.id))
+        }
+    }
+
+    @Test fun previewGoesRound() {
+        assertTrue("first time", mustRewind(null, 3000, 8000, 0, true))
+        assertFalse("landed on an early key frame", mustRewind(3000, 3000, 8000, 10, true))
+        assertFalse(mustRewind(3000, 3000, 8000, 7999, true))
+        assertTrue(mustRewind(3000, 3000, 8000, 8000, true))
+        assertTrue("the file ended", mustRewind(3000, 3000, 8000, 7900, false))
+        assertTrue("handle moved", mustRewind(3000, 3500, 8000, 4000, true))
+    }
+
     @Test fun backupComesBack() {
         val still = packOf(false, 3, true)
         val moving = packOf(true, 2)

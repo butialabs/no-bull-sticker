@@ -99,7 +99,7 @@ fun PackScreen(s: AppState, id: String) {
     var open by remember { mutableStateOf<String?>(null) }
     var onward by remember { mutableStateOf(false) }
     val chat = rememberLauncherForActivityResult(StartActivityForResult()) { r ->
-        if (r.resultCode == Activity.RESULT_OK) s.say(R.string.whatsapp_ok)
+        if (r.resultCode == Activity.RESULT_OK) s.say(if (Store[id]?.let { StickerProvider.leftSilent(c, it) } == true) R.string.whatsapp_silent else R.string.whatsapp_ok)
         else if (r.data?.getStringExtra("validation_error") != null) {
             android.util.Log.w("NoBull", r.data?.getStringExtra("validation_error") ?: "")
             s.say(R.string.whatsapp_no)
@@ -114,6 +114,7 @@ fun PackScreen(s: AppState, id: String) {
             over = Over.NO_WHATSAPP
         } else {
             try {
+                StickerProvider.prepare(c, now)
                 chat.launch(StickerProvider.addIntent(c, now))
             } catch (e: ActivityNotFoundException) {
                 over = Over.NO_WHATSAPP
@@ -226,7 +227,7 @@ fun PackScreen(s: AppState, id: String) {
         )
         null -> {}
     }
-    p.stickers.find { it.id == open }?.let { StickerSheet(s, p, it) { open = null } }
+    p.stickers.find { it.id == open }?.let { StickerSheet(s, p, it, ::send) { open = null } }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -303,10 +304,11 @@ private fun Playing(id: String, modifier: Modifier) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun StickerSheet(s: AppState, p: Pack, x: Sticker, shut: () -> Unit) {
+private fun StickerSheet(s: AppState, p: Pack, x: Sticker, send: () -> Unit, shut: () -> Unit) {
     val c = LocalContext.current
     var asking by remember { mutableStateOf(false) }
     var moving by remember { mutableStateOf(false) }
+    var silent by remember { mutableStateOf(false) }
     val at = p.stickers.indexOf(x)
     DisposableEffect(x.id) { onDispose { Player.stop() } }
     fun shift(by: Int) = Store.change(p.id) { q ->
@@ -322,7 +324,7 @@ private fun StickerSheet(s: AppState, p: Pack, x: Sticker, shut: () -> Unit) {
                 ) { s.play(x) }
             }
             Spacer(Modifier.height(16.dp))
-            BigButton(stringResource(R.string.share), Modifier.fillMaxWidth(), Ic.SHARE) { s.share(c, x, p.moving) }
+            BigButton(stringResource(R.string.share), Modifier.fillMaxWidth(), Ic.SHARE) { if (x.sound != null) silent = true else s.share(c, x, p.moving) }
             if (s.canUseGallery) {
                 Spacer(Modifier.height(4.dp))
                 BigButton(
@@ -373,6 +375,22 @@ private fun StickerSheet(s: AppState, p: Pack, x: Sticker, shut: () -> Unit) {
         shut()
         Store.removeSticker(p.id, x.id)
     }
+    if (silent) AlertDialog(
+        { silent = false },
+        {
+            TextButton({
+                shut()
+                send()
+            }, enabled = p.stickers.size >= Store.FEWEST) { Text(stringResource(R.string.to_whatsapp)) }
+        },
+        dismissButton = {
+            TextButton({
+                silent = false
+                s.share(c, x, p.moving)
+            }) { Text(stringResource(R.string.share_silent)) }
+        },
+        text = { Text(stringResource(R.string.share_silent_text), fontSize = 16.sp) },
+    )
     if (moving) PackPicker(s, setOf(x.id), p.moving, { moving = false }, shut)
 }
 

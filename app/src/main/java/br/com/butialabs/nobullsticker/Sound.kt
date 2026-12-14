@@ -14,6 +14,7 @@ import android.media.MediaMuxer
 import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -31,6 +32,11 @@ object Sound {
     const val LONGEST = 9_900
     const val SHORTEST = 300
     const val BIGGEST = 1_000_000
+    /** Samples in one of the encoder's 20 ms packets. */
+    private const val PACKET = 960
+    private const val SERIAL = 0x4e42
+    /** Rounding, in samples. */
+    private const val GAP_MAX = 48
     private const val READ_MAX = 300_000
     private const val LOUDNESS = -20.0
 
@@ -175,8 +181,11 @@ object Sound {
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 try {
-                    encode(p, MediaFormat.MIMETYPE_AUDIO_OPUS, 32_000, MediaMuxer.OutputFormat.MUXER_OUTPUT_OGG, tmp)
-                    return "opus" to check(tmp.readBytes())
+                    // One packet more, because players skip the encoder's start.
+                    encode(p.copyOf((p.size + PACKET - 1) / PACKET * PACKET + PACKET), MediaFormat.MIMETYPE_AUDIO_OPUS, 32_000, MediaMuxer.OutputFormat.MUXER_OUTPUT_OGG, tmp)
+                    val b = opusMend(tmp.readBytes(), p.size)?.let(::check)
+                    if (b != null && opusFits(b)) return "opus" to b
+                    android.util.Log.w("NoBull", "opus file is wrong")
                 } catch (e: Exception) {
                     android.util.Log.w("NoBull", "opus", e)
                 }
@@ -199,6 +208,7 @@ object Sound {
         val (end, b) = sound
         fun says(at: Int, text: String) = b.size > at + 4 && String(b, at, 4, Charsets.ISO_8859_1) == text
         if (b.size !in 100..BIGGEST || !(if (end == "opus") says(0, "OggS") else says(4, "ftyp"))) return false
+        if (end == "opus" && !opusFits(b)) return false
         val x = MediaExtractor()
         val tmp = File.createTempFile("sound", null, c.cacheDir)
         return try {
@@ -211,6 +221,141 @@ object Sound {
         } finally {
             x.release()
             tmp.delete()
+        }
+    }
+
+    private class Page(val time: Long, val end: Boolean, val samples: Int)
+    private class Opus(val head: ByteArray, val packets: List<ByteArray>, val pages: List<Page>) {
+        val skip = (head[10].toInt() and 255) or ((head[11].toInt() and 255) shl 8)
+    }
+
+    /** Null when it isn't a single, whole Ogg Opus stream. */
+    private fun opus(b: ByteArray): Opus? {
+        fun says(at: Int, text: String) = b.size >= at + text.length && text.indices.all { b[at + it] == text[it].code.toByte() }
+        fun u(i: Int) = b[i].toInt() and 255
+        if (b.size < 47 || !says(0, "OggS") || !says(28, "OpusHead")) return null
+        val all = ArrayList<ByteArray>()
+        val pages = ArrayList<Page>()
+        val open = ByteArrayOutputStream()
+        var going = false
+        var i = 0
+        while (i < b.size) {
+            if (!says(i, "OggS") || i + 27 > b.size || (14..17).any { b[i + it] != b[it] }) return null
+            var time = 0L
+            for (k in 7 downTo 0) time = (time shl 8) or u(i + 6 + k).toLong()
+            val parts = u(i + 26)
+            var at = i + 27 + parts
+            if (at > b.size) return null
+            val before = all.size
+            var samples = 0
+            for (k in 0 until parts) {
+                val n = u(i + 27 + k)
+                if (at + n > b.size) return null
+                open.write(b, at, n)
+                at += n
+                going = n == 255
+                if (going) continue
+                val p = open.toByteArray()
+                open.reset()
+                // The first two packets are headers.
+                if (all.size >= 2) samples += length(p).also { if (it <= 0) return null }
+                all += p
+            }
+            if (all.size > max(before, 2)) pages += Page(time, u(i + 5) and 4 != 0, samples)
+            i = at
+        }
+        if (going || all.size < 3 || all[0].size < 19) return null
+        return Opus(all[0], all.drop(2), pages)
+    }
+
+    /** WhatsApp allows ten seconds and, on iPhones, no gaps. The other checks are from RFC 7845. */
+    internal fun opusFits(b: ByteArray): Boolean {
+        val o = opus(b) ?: return false
+        val first = o.pages[0]
+        if (!o.pages.last().end || (!first.end && first.time < first.samples)) return false
+        var last = 0L
+        for (p in o.pages) {
+            if (p.time < last || p.time - last > p.samples + GAP_MAX) return false
+            last = p.time
+        }
+        return last > o.skip && (last - o.skip) * 1000 / RATE <= 10_000
+    }
+
+    /** Android writes the time each packet starts, not ends, and no end mark. This puts the same packets in a correct file. */
+    internal fun opusMend(b: ByteArray, samples: Int? = null): ByteArray? {
+        val o = opus(b) ?: return null
+        val total = o.packets.sumOf { length(it).toLong() }
+        val last = o.pages.last()
+        val end = when {
+            samples != null -> min(total, o.skip + samples.toLong())
+            // The last packet may be cut short on purpose.
+            last.end && last.time > o.skip && last.time <= total && total - last.time < length(o.packets.last()) -> last.time
+            else -> total
+        }
+        val out = ByteArrayOutputStream()
+        var number = 0
+        fun page(packets: List<ByteArray>, time: Long, kind: Int) {
+            val sizes = packets.flatMap { p -> List(p.size / 255) { 255 } + p.size % 255 }
+            val h = ByteBuffer.allocate(27 + sizes.size + packets.sumOf { it.size }).order(ByteOrder.LITTLE_ENDIAN)
+            h.put("OggS".toByteArray()).put(0).put(kind.toByte()).putLong(time).putInt(SERIAL).putInt(number++).putInt(0).put(sizes.size.toByte())
+            sizes.forEach { h.put(it.toByte()) }
+            packets.forEach { h.put(it) }
+            h.putInt(22, crc(h.array()))
+            out.write(h.array())
+        }
+        page(listOf(o.head), 0, 2)
+        val maker = "No Bull Sticker".toByteArray()
+        page(listOf(ByteBuffer.allocate(16 + maker.size).order(ByteOrder.LITTLE_ENDIAN).put("OpusTags".toByteArray()).putInt(maker.size).put(maker).putInt(0).array()), 0, 0)
+        val now = ArrayList<ByteArray>()
+        var parts = 0
+        var time = 0L
+        for (p in o.packets) {
+            if (time >= end) break
+            val n = p.size / 255 + 1
+            if (n > 255) return null
+            if (now.size == 50 || parts + n > 255) {
+                page(now, time, 0)
+                now.clear()
+                parts = 0
+            }
+            now += p
+            parts += n
+            time += length(p)
+        }
+        page(now, min(time, end), 4)
+        return out.toByteArray()
+    }
+
+    /** Returns the sound itself if there's nothing to repair. */
+    fun mend(sound: Pair<String, ByteArray>): Pair<String, ByteArray> {
+        val (end, b) = sound
+        if (end != "opus" || opusFits(b)) return sound
+        return opusMend(b)?.takeIf(::opusFits)?.let { end to it } ?: sound
+    }
+
+    private fun crc(b: ByteArray): Int {
+        var r = 0
+        for (x in b) {
+            r = r xor (x.toInt() shl 24)
+            repeat(8) { r = if (r < 0) (r shl 1) xor 0x04c11db7 else r shl 1 }
+        }
+        return r
+    }
+
+    /** Samples in an Opus packet, or 0 if it's broken. See RFC 6716, section 3.1. */
+    private fun length(p: ByteArray): Int {
+        if (p.isEmpty()) return 0
+        val first = p[0].toInt() and 255
+        val kind = first shr 3
+        val frame = when {
+            kind < 12 -> intArrayOf(480, 960, 1920, 2880)[kind and 3]
+            kind < 16 -> if (kind and 1 == 0) 480 else 960
+            else -> 120 shl (kind and 3)
+        }
+        return frame * when (first and 3) {
+            0 -> 1
+            3 -> if (p.size > 1) p[1].toInt() and 63 else 0
+            else -> 2
         }
     }
 
@@ -232,7 +377,7 @@ object Sound {
         walk(0, b.size)
     }
 
-    private fun encode(p: ShortArray, mime: String, bits: Int, container: Int, to: File) {
+    internal fun encode(p: ShortArray, mime: String, bits: Int, container: Int, to: File) {
         val f = MediaFormat.createAudioFormat(mime, RATE, 1).apply {
             setInteger(MediaFormat.KEY_BIT_RATE, bits)
             setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16_384)

@@ -37,7 +37,8 @@ class StickerProvider : ContentProvider() {
     override fun query(uri: Uri, projection: Array<String>?, sel: String?, args: Array<String>?, sort: String?): Cursor = when (match.match(uri)) {
         1 -> packs(Store.packs.filter(::ready))
         2 -> packs(listOfNotNull(Store[uri.lastPathSegment]))
-        3 -> MatrixCursor(arrayOf("sticker_file_name", "sticker_emoji", "sticker_accessibility_text", "sticker_sound_file_name")).apply {
+        3 -> MatrixCursor(arrayOf("sticker_file_name", "sticker_emoji", "sticker_accessibility_text", SOUND)).apply {
+            uri.lastPathSegment?.let { asked(host, it, projection) }
             Store[uri.lastPathSegment]?.stickers?.forEach { addRow(arrayOf(it.id + ".webp", "😀", "", Store.soundFile(it)?.name)) }
         }
         else -> throw IllegalArgumentException("Unknown: $uri")
@@ -65,6 +66,7 @@ class StickerProvider : ContentProvider() {
         } else {
             p.stickers.firstNotNullOfOrNull { s -> listOfNotNull(Store.file(s.id), Store.soundFile(s)).find { it.name == name } } ?: throw FileNotFoundException()
         }
+        if (p.stickers.any { Store.soundFile(it)?.name == name }) heard(host, p)
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY)
     }
 
@@ -87,6 +89,29 @@ class StickerProvider : ContentProvider() {
 
     companion object {
         const val TRAY = "tray.png"
+        private const val SOUND = "sticker_sound_file_name"
+
+        private fun notes(c: Context) = c.getSharedPreferences("whatsapp", Context.MODE_PRIVATE)
+
+        /** A WhatsApp without sticker sounds doesn't ask for their column. */
+        private fun asked(c: Context, pack: String, columns: Array<String>?) {
+            if (columns == null) return
+            val wants = SOUND in columns
+            if (wants || !notes(c).contains("asked/$pack")) notes(c).edit().putBoolean("asked/$pack", wants).apply()
+        }
+
+        private fun heard(c: Context, p: Pack) = notes(c).edit().putInt("heard/${p.id}", p.version).apply()
+
+        /** Call before handing a pack over. WhatsApp only loads it again if the version went up. */
+        fun prepare(c: Context, p: Pack) {
+            notes(c).edit().remove("asked/${p.id}").apply()
+            val mended = Store.mendSounds(p.id)
+            if (mended || p.stickers.any { it.sound != null } && notes(c).getInt("heard/${p.id}", 0) != p.version) Store.change(p.id) { it }
+        }
+
+        /** Whether WhatsApp loaded the pack since [prepare] without asking for its sounds. */
+        fun leftSilent(c: Context, p: Pack) = p.stickers.any { it.sound != null } && !notes(c).getBoolean("asked/${p.id}", true)
+
         fun authority(c: Context) = c.packageName + ".stickercontentprovider"
 
         fun has(c: Context, app: String) = try {

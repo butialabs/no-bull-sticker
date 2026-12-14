@@ -139,9 +139,12 @@
     <string name="whatsapp_few">WhatsApp wants at least 3 stickers in a pack.</string>
     <string name="whatsapp_none">WhatsApp isn\'t installed on this phone. You can still share the pack as a file.</string>
     <string name="whatsapp_ok">The pack is in WhatsApp.</string>
+    <string name="whatsapp_silent">The pack went in, but this WhatsApp doesn\'t take sounds from other apps yet. Update WhatsApp and add it again.</string>
     <string name="whatsapp_no">WhatsApp didn\'t take the pack.</string>
     <string name="share_pack">Share pack</string>
     <string name="share">Share</string>
+    <string name="share_silent">Share without sound</string>
+    <string name="share_silent_text">This sends only the picture. For the sound, add the pack to WhatsApp and send it from there.</string>
     <string name="to_gallery">Save to gallery</string>
     <string name="in_gallery">Saved to your gallery.</string>
     <string name="edit_copy">Edit a copy</string>

@@ -169,7 +169,7 @@ object Import {
             progress()
             val pic = attempt { fit(app, b) } ?: return@mapNotNull null
             val name = file.substringBeforeLast('.')
-            Piece(pic, sounds[name]?.takeIf { Sound.fits(c, it) }).also { if (name == cover) front = it }
+            Piece(pic, sounds[name]?.let(Sound::mend)?.takeIf { Sound.fits(c, it) }).also { if (name == cover) front = it }
         }
         if (good.isEmpty()) throw Plain(R.string.err_pack_file)
         return Unpacked(packs(title.ifEmpty { c.spoken().getString(R.string.import_name) }, author, good, front), left)
