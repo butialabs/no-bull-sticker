@@ -7,8 +7,6 @@ captures/
 *.apk
 *.aab
 *.hprof
-tools/
-docs/
 
 # Local config and secrets
 local.properties
