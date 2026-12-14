@@ -341,6 +341,21 @@ class ScreensTest {
         assertNotNull(nodes().find { it.isChecked && it.says().isNotBlank() })
     }
 
+    @Test fun blankNamesAreMadeUp() {
+        assertEquals("Alpha", a.nameOr(" Alpha "))
+        val before = Store.packs.map { it.id }.toSet()
+        tap(t(R.string.new_pack))
+        tap(t(R.string.create))
+        val p = Store.packs.single { it.id !in before }.also { made += it.id }
+        assertTrue(p.name.isNotBlank())
+        tap(t(R.string.pack_details))
+        act(wait(t(R.string.pack_name)) { it.isEditable }, AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, "") })
+        tap(t(R.string.save))
+        val now = Store[p.id]!!.name
+        assertTrue(now, now.isNotBlank() && now != p.name)
+        assertNull(find(t(R.string.whatsapp_open)))
+    }
+
     @Test fun editorPanels() {
         lateinit var e: Editor
         ins.runOnMainSync {

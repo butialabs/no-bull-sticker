@@ -118,6 +118,9 @@
     <string name="save_title">Salvar em quais pacotes?</string>
     <string name="save_new">Criar um pacote novo</string>
     <string name="pack_name">Nome do pacote</string>
+    <string name="pack_name_help">Se ficar em branco, o app inventa um.</string>
+    <!-- 1 is from name_things, 2 from name_looks. -->
+    <string name="name_random">%1$s %2$s</string>
     <string name="pack_creator">Quem fez</string>
     <string name="creator_sub">Aparece embaixo do pacote no WhatsApp</string>
     <string name="pack_details">Dados do pacote</string>
@@ -135,6 +138,7 @@
     <string name="add_many_sub">Até %1$d de uma vez</string>
     <string name="add_cut">Remover fundo ao adicionar várias</string>
     <string name="to_whatsapp">Adicionar ao WhatsApp</string>
+    <string name="whatsapp_open">Abrir no WhatsApp</string>
     <string name="whatsapp_few">O WhatsApp só aceita pacote com 3 figurinhas ou mais.</string>
     <string name="whatsapp_none">Não achei o WhatsApp neste celular. Mesmo assim dá pra mandar o pacote como arquivo.</string>
     <string name="whatsapp_ok">O pacote já está no WhatsApp.</string>
@@ -163,7 +167,6 @@
     <string name="import_wait">Esperando o celular abrir…</string>
     <string name="import_file">De um arquivo de pacote</string>
     <string name="import_file_sub">Um .nbs que te mandaram ou o .wastickers de outros apps de figurinha</string>
-    <string name="import_name">Figurinhas do WhatsApp</string>
     <string name="import_looking">Procurando figurinhas…</string>
     <string name="import_busy">Importando…</string>
     <string name="import_pick">Escolha as figurinhas</string>
@@ -270,6 +273,59 @@
     <string name="saturation">Intensidade</string>
     <string name="brightness">Brilho</string>
     <string name="has_sound">Com som</string>
+    <string-array name="name_things">
+        <item>Capivara</item>
+        <item>Pastel</item>
+        <item>Abacaxi</item>
+        <item>Tucano</item>
+        <item>Coxinha</item>
+        <item>Lhama</item>
+        <item>Cacto</item>
+        <item>Pinguim</item>
+        <item>Abacate</item>
+        <item>Robô</item>
+        <item>Polvo</item>
+        <item>Pamonha</item>
+        <item>Preguiça</item>
+        <item>Coco</item>
+        <item>Dinossauro</item>
+        <item>Brigadeiro</item>
+        <item>Guaxinim</item>
+        <item>Pipoca</item>
+        <item>Unicórnio</item>
+        <item>Batata</item>
+        <item>Flamingo</item>
+        <item>Jacaré</item>
+        <item>Pão de Queijo</item>
+        <item>Banana</item>
+    </string-array>
+    <!-- Each one has to fit every name_things, whatever its gender. -->
+    <string-array name="name_looks">
+        <item>Radical</item>
+        <item>de Férias</item>
+        <item>sem Freio</item>
+        <item>Elegante</item>
+        <item>Feliz</item>
+        <item>Turbo</item>
+        <item>Selvagem</item>
+        <item>no Espaço</item>
+        <item>de Pijama</item>
+        <item>Sorridente</item>
+        <item>Dançante</item>
+        <item>com Fome</item>
+        <item>de Óculos</item>
+        <item>Gigante</item>
+        <item>com Sono</item>
+        <item>Brilhante</item>
+        <item>em Chamas</item>
+        <item>de Patins</item>
+        <item>Incrível</item>
+        <item>Importante</item>
+        <item>no Comando</item>
+        <item>de Gala</item>
+        <item>Picante</item>
+        <item>com Pressa</item>
+    </string-array>
     <string-array name="edge_colors">
         <item>Branco</item>
         <item>Preto</item>

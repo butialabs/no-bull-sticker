@@ -143,9 +143,10 @@ fun HomeScreen(s: AppState, lock: AppLock) {
         }
     }
     if (making) MakeSheet(s, null) { making = false }
+    val c = LocalContext.current
     if (naming) NewPackDialog({ naming = false }) { n, moving ->
         naming = false
-        s.screens += Screen.OnePack(Store.newPack(n, moving).id)
+        s.screens += Screen.OnePack(Store.newPack(c.nameOr(n), moving).id)
     }
 }
 
@@ -325,12 +326,12 @@ private fun NewPackDialog(shut: () -> Unit, make: (String, Boolean) -> Unit) {
     var name by remember { mutableStateOf("") }
     var moving by remember { mutableStateOf(false) }
     AlertDialog(
-        shut, { TextButton({ make(name, moving) }, enabled = name.isNotBlank()) { Text(stringResource(R.string.create)) } },
+        shut, { TextButton({ make(name, moving) }) { Text(stringResource(R.string.create)) } },
         dismissButton = { TextButton(shut) { Text(stringResource(R.string.cancel)) } },
         title = { Text(stringResource(R.string.new_pack)) },
         text = {
             Column {
-                Field(name, stringResource(R.string.pack_name)) { name = it.take(Store.NAME_MAX) }
+                Field(name, stringResource(R.string.pack_name), help = stringResource(R.string.pack_name_help)) { name = it.take(Store.NAME_MAX) }
                 Spacer(Modifier.height(8.dp))
                 for ((m, t) in listOf(false to R.string.kind_still, true to R.string.kind_moving)) {
                     Row(

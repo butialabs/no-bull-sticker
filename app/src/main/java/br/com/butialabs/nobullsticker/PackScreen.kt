@@ -75,6 +75,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -98,9 +99,21 @@ fun PackScreen(s: AppState, id: String) {
     var over by remember { mutableStateOf<Over?>(null) }
     var open by remember { mutableStateOf<String?>(null) }
     var onward by remember { mutableStateOf(false) }
+    var holder by remember { mutableStateOf<String?>(null) }
+    var visits by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(id) {
+        visits++
+        onPauseOrDispose {}
+    }
+    LaunchedEffect(id, visits) {
+        val guess = holder
+        holder = withContext(Dispatchers.IO) { StickerProvider.holder(c, id, guess) }
+    }
     val chat = rememberLauncherForActivityResult(StartActivityForResult()) { r ->
-        if (r.resultCode == Activity.RESULT_OK) s.say(if (Store[id]?.let { StickerProvider.leftSilent(c, it) } == true) R.string.whatsapp_silent else R.string.whatsapp_ok)
-        else if (r.data?.getStringExtra("validation_error") != null) {
+        if (r.resultCode == Activity.RESULT_OK) {
+            holder = holder ?: StickerProvider.whatsApps(c).firstOrNull()
+            s.say(if (Store[id]?.let { StickerProvider.leftSilent(c, it) } == true) R.string.whatsapp_silent else R.string.whatsapp_ok)
+        } else if (r.data?.getStringExtra("validation_error") != null) {
             android.util.Log.w("NoBull", r.data?.getStringExtra("validation_error") ?: "")
             s.say(R.string.whatsapp_no)
         }
@@ -186,7 +199,23 @@ fun PackScreen(s: AppState, id: String) {
         if (!choosing) Column(Modifier.fillMaxWidth().padding(16.dp, 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val few = p.stickers.size < Store.FEWEST
             if (few) Text(stringResource(R.string.whatsapp_few), Modifier.padding(bottom = 8.dp), Ink2, 13.sp, textAlign = TextAlign.Center)
-            BigButton(stringResource(R.string.to_whatsapp), Modifier.fillMaxWidth(), Ic.CHAT, !few) { send() }
+            val has = holder
+            if (has != null) {
+                BigButton(stringResource(R.string.whatsapp_open), Modifier.fillMaxWidth(), Ic.CHAT) {
+                    val go = c.packageManager.getLaunchIntentForPackage(has)
+                    if (go == null) over = Over.NO_WHATSAPP
+                    else try {
+                        c.startActivity(go)
+                    } catch (e: ActivityNotFoundException) {
+                        over = Over.NO_WHATSAPP
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+            }
+            BigButton(
+                stringResource(R.string.to_whatsapp), Modifier.fillMaxWidth(), if (has == null) Ic.CHAT else Ic.PLUS, !few,
+                if (has == null) Primary else SoftBlue, if (has == null) Color.White else PrimaryDark,
+            ) { send() }
         }
     }
 
@@ -242,6 +271,7 @@ private fun ShareSheet(shut: () -> Unit, go: (full: Boolean) -> Unit) = ModalBot
 
 @Composable
 private fun DetailsDialog(p: Pack, shut: () -> Unit, done: () -> Unit) {
+    val c = LocalContext.current
     var name by remember { mutableStateOf(p.name) }
     var author by remember { mutableStateOf(p.author.ifBlank { Store.author }) }
     AlertDialog(
@@ -249,15 +279,16 @@ private fun DetailsDialog(p: Pack, shut: () -> Unit, done: () -> Unit) {
         {
             TextButton({
                 if (Store.author.isBlank()) Store.author = author.trim()
-                Store.change(p.id) { it.copy(name = name.trim(), author = author.trim()) }
+                val called = c.nameOr(name)
+                Store.change(p.id) { it.copy(name = called, author = author.trim()) }
                 done()
-            }, enabled = name.isNotBlank()) { Text(stringResource(R.string.save)) }
+            }) { Text(stringResource(R.string.save)) }
         },
         dismissButton = { TextButton(shut) { Text(stringResource(R.string.cancel)) } },
         title = { Text(stringResource(R.string.pack_details)) },
         text = {
             Column {
-                Field(name, stringResource(R.string.pack_name)) { name = it.take(Store.NAME_MAX) }
+                Field(name, stringResource(R.string.pack_name), help = stringResource(R.string.pack_name_help)) { name = it.take(Store.NAME_MAX) }
                 Spacer(Modifier.height(12.dp))
                 Field(author, stringResource(R.string.pack_creator), help = stringResource(R.string.creator_sub)) { author = it.take(Store.NAME_MAX) }
             }

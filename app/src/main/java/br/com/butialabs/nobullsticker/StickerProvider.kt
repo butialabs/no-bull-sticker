@@ -120,7 +120,25 @@ class StickerProvider : ContentProvider() {
             false
         }
 
-        fun hasWhatsApp(c: Context) = has(c, "com.whatsapp") || has(c, "com.whatsapp.w4b")
+        fun whatsApps(c: Context) = listOf("com.whatsapp", "com.whatsapp.w4b").filter { has(c, it) }
+
+        fun hasWhatsApp(c: Context) = whatsApps(c).isNotEmpty()
+
+        fun holder(c: Context, pack: String, guess: String?): String? {
+            var unsure = false
+            for (app in whatsApps(c)) when (holds(c, app, pack)) {
+                true -> return app
+                null -> unsure = true
+                false -> {}
+            }
+            return if (unsure) guess else null
+        }
+
+        private fun holds(c: Context, app: String, pack: String): Boolean? = attempt {
+            val uri = Uri.Builder().scheme("content").authority("$app.provider.sticker_whitelist_check").appendPath("is_whitelisted")
+                .appendQueryParameter("authority", authority(c)).appendQueryParameter("identifier", pack).build()
+            c.contentResolver.query(uri, null, null, null, null)?.use { if (it.moveToFirst()) it.getInt(it.getColumnIndexOrThrow("result")) == 1 else null }
+        }
 
         fun addIntent(c: Context, p: Pack): Intent = Intent("com.whatsapp.intent.action.ENABLE_STICKER_PACK")
             .putExtra("sticker_pack_id", p.id)

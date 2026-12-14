@@ -1,0 +1,2 @@
+• Deixe o nome do pacote em branco e o app inventa. Pacotes importados sem nome também ganham um.
+• Depois de adicionar um pacote ao WhatsApp, um botão novo abre o WhatsApp.

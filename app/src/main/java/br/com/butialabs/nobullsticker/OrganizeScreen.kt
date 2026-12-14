@@ -71,14 +71,14 @@ fun PackPicker(s: AppState, ids: Set<String>, moving: Boolean, shut: () -> Unit,
             if (fresh) TextButton({
                 s.moveToNew(ids, name, moving)
                 done()
-            }, enabled = name.isNotBlank()) { Text(stringResource(R.string.create)) }
+            }) { Text(stringResource(R.string.create)) }
         },
         dismissButton = { TextButton(shut) { Text(stringResource(R.string.cancel)) } },
         title = { Text(stringResource(R.string.move_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (fresh) {
-                    Field(name, stringResource(R.string.pack_name)) { name = it.take(Store.NAME_MAX) }
+                    Field(name, stringResource(R.string.pack_name), help = stringResource(R.string.pack_name_help)) { name = it.take(Store.NAME_MAX) }
                 } else {
                     for (p in s.packs) {
                         if (p.moving != moving) continue

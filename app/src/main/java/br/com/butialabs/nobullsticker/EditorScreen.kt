@@ -565,9 +565,9 @@ private fun SaveSheet(e: Editor) {
                 if (!into.remove(p.id)) into += p.id
             }
             if (packs.isNotEmpty()) PackLine(stringResource(R.string.save_new), null, fresh) { fresh = !fresh }
-            if (fresh || packs.isEmpty()) Field(name, stringResource(R.string.pack_name), Modifier.padding(top = 6.dp)) { name = it.take(Store.NAME_MAX) }
+            if (fresh || packs.isEmpty()) Field(name, stringResource(R.string.pack_name), Modifier.padding(top = 6.dp), help = stringResource(R.string.pack_name_help)) { name = it.take(Store.NAME_MAX) }
             Spacer(Modifier.height(16.dp))
-            BigButton(stringResource(R.string.save), Modifier.fillMaxWidth(), on = if (fresh) name.isNotBlank() else into.isNotEmpty()) {
+            BigButton(stringResource(R.string.save), Modifier.fillMaxWidth(), on = fresh || into.isNotEmpty()) {
                 e.save(packs.filter { it.id in into }, name.takeIf { fresh })
             }
         }

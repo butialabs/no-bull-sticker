@@ -224,7 +224,7 @@ class Editor(val app: AppState, val pack: String?) {
         val all = withContext(Dispatchers.Default) {
             val data = app.sticker(d) { b.part = it }
             val heard = pcm?.let { Sound.pack(ctx, it) }
-            val new = newName?.let { Store.newPack(it, d.moving) }
+            val new = newName?.let { Store.newPack(ctx.nameOr(it), d.moving) }
             val all = into + listOfNotNull(new)
             try {
                 Store.addTo(all.map { it.id }, data, heard)

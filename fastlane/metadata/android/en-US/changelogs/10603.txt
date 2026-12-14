@@ -1,0 +1,2 @@
+• Leave a pack's name empty and the app makes up. Imported packs without a name get one too.
+• After adding a pack to WhatsApp, a new button opens WhatsApp.

@@ -119,6 +119,9 @@
     <string name="save_title">Save to which packs?</string>
     <string name="save_new">Create a new pack</string>
     <string name="pack_name">Name of the pack</string>
+    <string name="pack_name_help">Leave it empty and the app makes one up.</string>
+    <!-- 1 is from name_things, 2 from name_looks. -->
+    <string name="name_random">%2$s %1$s</string>
     <string name="pack_creator">Creator</string>
     <string name="creator_sub">Chat apps show this under the pack</string>
     <string name="pack_details">Pack details</string>
@@ -136,6 +139,7 @@
     <string name="add_many_sub">Up to %1$d at once</string>
     <string name="add_cut">Remove the background when adding many</string>
     <string name="to_whatsapp">Add to WhatsApp</string>
+    <string name="whatsapp_open">Open in WhatsApp</string>
     <string name="whatsapp_few">WhatsApp wants at least 3 stickers in a pack.</string>
     <string name="whatsapp_none">WhatsApp isn\'t installed on this phone. You can still share the pack as a file.</string>
     <string name="whatsapp_ok">The pack is in WhatsApp.</string>
@@ -164,7 +168,6 @@
     <string name="import_wait">Waiting for the phone to open it…</string>
     <string name="import_file">From a pack file</string>
     <string name="import_file_sub">A .nbs someone sent you, or the .wastickers that other sticker apps share</string>
-    <string name="import_name">WhatsApp stickers</string>
     <string name="import_looking">Looking for stickers…</string>
     <string name="import_busy">Importing…</string>
     <string name="import_pick">Choose the stickers</string>
@@ -271,6 +274,58 @@
     <string name="saturation">Intensity</string>
     <string name="brightness">Brightness</string>
     <string name="has_sound">Has sound</string>
+    <string-array name="name_things">
+        <item>Capybara</item>
+        <item>Pineapple</item>
+        <item>Toucan</item>
+        <item>Pancake</item>
+        <item>Llama</item>
+        <item>Cactus</item>
+        <item>Penguin</item>
+        <item>Avocado</item>
+        <item>Robot</item>
+        <item>Pickle</item>
+        <item>Octopus</item>
+        <item>Waffle</item>
+        <item>Sloth</item>
+        <item>Coconut</item>
+        <item>Dinosaur</item>
+        <item>Muffin</item>
+        <item>Raccoon</item>
+        <item>Popcorn</item>
+        <item>Unicorn</item>
+        <item>Potato</item>
+        <item>Flamingo</item>
+        <item>Burrito</item>
+        <item>Hamster</item>
+        <item>Banana</item>
+    </string-array>
+    <string-array name="name_looks">
+        <item>Turbo</item>
+        <item>Sleepy</item>
+        <item>Cosmic</item>
+        <item>Fancy</item>
+        <item>Grumpy</item>
+        <item>Electric</item>
+        <item>Dancing</item>
+        <item>Sneaky</item>
+        <item>Golden</item>
+        <item>Flying</item>
+        <item>Mysterious</item>
+        <item>Brave</item>
+        <item>Radical</item>
+        <item>Dizzy</item>
+        <item>Royal</item>
+        <item>Spicy</item>
+        <item>Fluffy</item>
+        <item>Famous</item>
+        <item>Lazy</item>
+        <item>Jolly</item>
+        <item>Magic</item>
+        <item>Giant</item>
+        <item>Retro</item>
+        <item>Hungry</item>
+    </string-array>
     <string-array name="edge_colors">
         <item>White</item>
         <item>Black</item>

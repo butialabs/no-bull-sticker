@@ -172,7 +172,7 @@ object Import {
             Piece(pic, sounds[name]?.let(Sound::mend)?.takeIf { Sound.fits(c, it) }).also { if (name == cover) front = it }
         }
         if (good.isEmpty()) throw Plain(R.string.err_pack_file)
-        return Unpacked(packs(title.ifEmpty { c.spoken().getString(R.string.import_name) }, author, good, front), left)
+        return Unpacked(packs(c.nameOr(title), author, good, front), left)
     }
 
     /** Splits [n] into packs of up to thirty, avoiding a last one below WhatsApp's minimum. */

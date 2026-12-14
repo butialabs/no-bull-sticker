@@ -144,7 +144,7 @@ class AppState(app: Application) : AndroidViewModel(app) {
     fun move(ids: Set<String>, to: String) = work { count(R.plurals.moved, Store.move(ids, to)) }
 
     fun moveToNew(ids: Set<String>, name: String, moving: Boolean) = work {
-        val p = Store.newPack(name, moving)
+        val p = Store.newPack(c.nameOr(name), moving)
         try {
             count(R.plurals.moved, Store.move(ids, p.id))
         } catch (e: Exception) {
@@ -330,7 +330,7 @@ class AppState(app: Application) : AndroidViewModel(app) {
                     b.part = ++done / count.toFloat()
                     attempt { Piece(Import.fit(this@AppState, Import.read(c, f))) }.also { if (it == null) failed++ }
                 }
-                Import.packs(if (g.loose) c.spoken().getString(R.string.import_name) else g.name, g.author, files)
+                Import.packs(c.nameOr(g.name), g.author, files)
             }
             Store.addPacks(l)
         }
