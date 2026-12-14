@@ -75,6 +75,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -416,9 +417,12 @@ private fun LockPart(lock: AppLock) {
     }
 }
 
+private const val PRIVACY = "https://github.com/butialabs/no-bull-sticker/blob/main/PRIVACY.md"
+
 @Composable
 private fun SettingsTab(s: AppState, lock: AppLock) {
     val c = LocalContext.current
+    val web = LocalUriHandler.current
     var name by remember { mutableStateOf(Store.author) }
     var licence by remember { mutableStateOf<String?>(null) }
     val credits = remember { c.assets.open("credits.md").bufferedReader().readText().substringAfter("\n").replace("**", "").trim() }
@@ -438,7 +442,10 @@ private fun SettingsTab(s: AppState, lock: AppLock) {
         Spacer(Modifier.height(24.dp))
         Part(stringResource(R.string.promise_title))
         Text(stringResource(R.string.promise), Modifier.padding(top = 2.dp), Ink2, 14.sp, lineHeight = 19.sp)
-        Spacer(Modifier.height(24.dp))
+        TextButton({
+            runCatching { web.openUri(PRIVACY) }.onFailure { s.say(R.string.err_any) }
+        }) { Text(stringResource(R.string.privacy_policy)) }
+        Spacer(Modifier.height(16.dp))
         Part(stringResource(R.string.credits))
         Text(credits, Modifier.padding(top = 2.dp), Ink2, 13.sp, lineHeight = 18.sp)
         TextButton({

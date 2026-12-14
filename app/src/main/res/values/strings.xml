@@ -185,6 +185,7 @@
     <string name="your_name_sub">Shown as the creator of new packs. It stays on this phone unless you send a pack.</string>
     <string name="promise_title">No bull</string>
     <string name="promise">No account, no ads, nothing to buy. The app can\'t go online at all: your photos stay on this phone.</string>
+    <string name="privacy_policy">Privacy policy</string>
     <string name="credits">Credits</string>
     <string name="licenses">Full licence texts</string>
     <string name="err_open">That file could not be opened.</string>

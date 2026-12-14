@@ -184,6 +184,7 @@
     <string name="your_name_sub">Aparece como quem fez os pacotes novos. Só sai do celular se você mandar um pacote.</string>
     <string name="promise_title">Sem enrolação</string>
     <string name="promise">Sem conta, sem anúncio, sem nada pra comprar. O app nem acessa a internet: suas fotos ficam no seu celular.</string>
+    <string name="privacy_policy">Política de privacidade</string>
     <string name="credits">Créditos</string>
     <string name="licenses">Licenças completas</string>
     <string name="err_open">Não consegui abrir esse arquivo.</string>
