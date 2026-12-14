@@ -1,0 +1,22 @@
+Crie figurinhas e adicione ao WhatsApp. Sem conta, sem anúncio, sem rastreamento e sem acesso à internet.
+
+<b>Crie</b>
+• Recorte pessoas e objetos de fotos automaticamente ou à mão
+• Transforme vídeos e GIFs em figurinhas animadas
+• Coloque texto, emoji, enfeites e borda com sombra
+• Dê um som à figurinha, gravado na hora ou de um arquivo
+
+<b>Organize</b>
+• Crie quantos pacotes quiser, com até 30 figurinhas cada
+• Junte e reordene pacotes, e mova figurinhas entre eles
+• Ache figurinhas repetidas e apague as cópias
+
+<b>Importe e compartilhe</b>
+• Importe figurinhas do WhatsApp ou de arquivos .wastickers
+• Compartilhe figurinhas ou pacotes inteiros, ou salve figurinhas na galeria
+• Faça backup de tudo num arquivo só
+• Bloqueie o app com a digital, o rosto ou o PIN
+
+O WhatsApp exige pelo menos 3 figurinhas por pacote. O som toca nas versões recentes do WhatsApp, quando alguém toca na figurinha.
+
+Software livre, sob a licença GPL-3.0-or-later. Não é feito nem endossado pelo WhatsApp.

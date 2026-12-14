@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tab_packs">Figurinhas</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="make">Criar figurinha</string>
+    <string name="new_pack">Novo pacote</string>
+    <string name="moving">Animada</string>
+    <string name="empty_title">Faça sua primeira figurinha</string>
+    <string name="empty_pack">Vazio. Abra pra colocar figurinhas.</string>
+    <string name="start_photo">Foto</string>
+    <string name="start_photo_sub">Recorte o que quiser dela</string>
+    <string name="start_moving">Vídeo</string>
+    <string name="start_moving_sub">Também aceita GIF</string>
+    <string name="start_words">Texto</string>
+    <string name="start_words_sub">Comece escrevendo</string>
+    <string name="start_blank">Tela em branco</string>
+    <string name="start_blank_sub">Comece do zero</string>
+    <string name="back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="done">Pronto</string>
+    <string name="save">Salvar</string>
+    <string name="create">Criar</string>
+    <string name="delete">Apagar</string>
+    <string name="undo">Desfazer</string>
+    <string name="redo">Refazer</string>
+    <string name="apply">Aplicar</string>
+    <string name="tool_photo">Foto</string>
+    <string name="tool_text">Texto</string>
+    <string name="tool_emoji">Emoji</string>
+    <string name="tool_stickers">Enfeites</string>
+    <string name="tool_moving">Vídeo</string>
+    <string name="tool_sound">Som</string>
+    <string name="tool_back">Fundo</string>
+    <string name="tool_shape">Formato</string>
+    <string name="edit_text">Editar texto</string>
+    <string name="cut_out">Recortar</string>
+    <string name="no_back">Remover fundo</string>
+    <string name="forward">Trazer pra frente</string>
+    <string name="backward">Mandar pra trás</string>
+    <string name="flip">Espelhar</string>
+    <string name="duplicate">Duplicar</string>
+    <string name="fit">Encaixar na tela</string>
+    <string name="size">Tamanho</string>
+    <string name="turn">Girar</string>
+    <string name="type_here">Escreva aqui</string>
+    <string name="pos_left">Esquerda</string>
+    <string name="pos_center">Centro</string>
+    <string name="pos_right">Direita</string>
+    <string name="search_emoji">Buscar emoji</string>
+    <string name="no_emoji">Não achei nenhum emoji com esse nome.</string>
+    <string name="see_through">Transparente</string>
+    <string name="use_photo">Usar uma foto</string>
+    <string name="back_colour">Cor %1$d</string>
+    <string name="shape_title">Escolha o formato</string>
+    <string name="shape_hint">Arraste pra escolher a parte que aparece. Com dois dedos você muda o tamanho.</string>
+    <string name="shape_none">Inteiro</string>
+    <string name="shape_circle">Círculo</string>
+    <string name="shape_rounded">Arredondado</string>
+    <string name="shape_square">Quadrado</string>
+    <string name="shape_heart">Coração</string>
+    <string name="shape_star">Estrela</string>
+    <string name="shape_hexagon">Hexágono</string>
+    <string name="shape_flower">Flor</string>
+    <string name="cut_ai">Remover fundo</string>
+    <string name="cut_rect">Retângulo</string>
+    <string name="cut_lasso">Laço</string>
+    <string name="cut_full">Foto toda</string>
+    <string name="cut_brush">Pincel</string>
+    <string name="cut_erase">Apagar</string>
+    <string name="cut_hint_rect">Arraste um quadro em volta do que vai ficar</string>
+    <string name="cut_hint_lasso">Contorne com o dedo o que vai ficar</string>
+    <string name="cut_hint_brush">Pinte de azul o que vai ficar</string>
+    <string name="cut_hint_erase">Passe o dedo no que vai sair</string>
+    <string name="cut_finding">Removendo o fundo…</string>
+    <string name="cut_nothing">Não deu pra separar do fundo. Tente contornar com o laço.</string>
+    <string name="cut_small">Ficou pequeno demais. Contorne uma área maior.</string>
+    <string name="cut_missed">O contorno ficou fora da foto. Tente de novo.</string>
+    <string name="brush_size">Espessura</string>
+    <string name="cut_every">Removendo o fundo de cada quadro…</string>
+    <string name="trim_title">Escolha o trecho</string>
+    <string name="trim_hint">Até 5 segundos. Arraste as pontas pra ajustar.</string>
+    <string name="trim_reading">Preparando o vídeo…</string>
+    <string name="part_start">Começo</string>
+    <string name="part_end">Fim</string>
+    <string name="seconds">%1$.1fs</string>
+    <string name="sound_title">Som da figurinha</string>
+    <string name="sound_video">Usar o som do vídeo</string>
+    <string name="sound_record">Gravar</string>
+    <string name="sound_record_sub">Toque e fale. Até 10 segundos.</string>
+    <string name="sound_recording">Gravando… Toque pra parar.</string>
+    <string name="sound_stop">Parar</string>
+    <string name="sound_play">Ouvir</string>
+    <string name="sound_again">Gravar outro</string>
+    <string name="sound_file">Escolher um áudio ou vídeo</string>
+    <string name="sound_off">Remover o som</string>
+    <string name="sound_hint">Até 10 segundos. Arraste as pontas pra escolher o trecho.</string>
+    <string name="sound_where">Posição</string>
+    <string name="sound_note">O som toca quando alguém toca na figurinha. Em versões antigas do WhatsApp, ela fica sem som.</string>
+    <string name="sound_reading">Abrindo o áudio…</string>
+    <string name="sound_add">Colocar som</string>
+    <string name="sound_change">Trocar o som</string>
+    <string name="sound_saved">Som salvo na figurinha.</string>
+    <string name="sound_gone">Som removido.</string>
+    <string name="share_nbs">Pra quem tem o No Bull Sticker</string>
+    <string name="share_nbs_sub">Arquivo .nbs com tudo: figurinhas, sons e capa. A pessoa abre o arquivo e o pacote entra no app.</string>
+    <string name="share_other">Pra outros apps de figurinha</string>
+    <string name="share_other_sub">Arquivo .wastickers. Não leva os sons.</string>
+    <string name="offer_title">Adicionar este pacote?</string>
+    <string name="offer_yes">Adicionar</string>
+    <string name="opening">Abrindo…</string>
+    <string name="saving">Salvando…</string>
+    <string name="making">Criando as figurinhas…</string>
+    <string name="discard_title">Sair sem salvar?</string>
+    <string name="discard_text">Você vai perder o que fez aqui.</string>
+    <string name="discard">Sair</string>
+    <string name="keep_editing">Continuar editando</string>
+    <string name="save_title">Salvar em quais pacotes?</string>
+    <string name="save_new">Criar um pacote novo</string>
+    <string name="pack_name">Nome do pacote</string>
+    <string name="pack_creator">Quem fez</string>
+    <string name="creator_sub">Aparece embaixo do pacote no WhatsApp</string>
+    <string name="pack_details">Dados do pacote</string>
+    <string name="kind_still">Figurinhas paradas</string>
+    <string name="kind_moving">Figurinhas animadas</string>
+    <string name="delete_pack">Apagar este pacote?</string>
+    <string name="delete_pack_text">O pacote e todas as figurinhas dele vão sumir pra sempre.</string>
+    <string name="delete_sticker">Apagar esta figurinha?</string>
+    <string name="delete_sticker_text">Ela vai sumir pra sempre.</string>
+    <string name="add_stickers">Adicionar</string>
+    <string name="add_new">Criar uma nova</string>
+    <string name="add_new_sub">Abre o editor</string>
+    <string name="add_many">Adicionar várias fotos</string>
+    <string name="add_many_moving">Adicionar vários GIFs</string>
+    <string name="add_many_sub">Até %1$d de uma vez</string>
+    <string name="add_cut">Remover fundo ao adicionar várias</string>
+    <string name="to_whatsapp">Adicionar ao WhatsApp</string>
+    <string name="whatsapp_few">O WhatsApp só aceita pacote com 3 figurinhas ou mais.</string>
+    <string name="whatsapp_none">Não achei o WhatsApp neste celular. Mesmo assim dá pra mandar o pacote como arquivo.</string>
+    <string name="whatsapp_ok">O pacote já está no WhatsApp.</string>
+    <string name="whatsapp_no">O WhatsApp não aceitou o pacote.</string>
+    <string name="share_pack">Compartilhar pacote</string>
+    <string name="share">Compartilhar</string>
+    <string name="to_gallery">Salvar na galeria</string>
+    <string name="in_gallery">Salva na galeria.</string>
+    <string name="edit_copy">Editar uma cópia</string>
+    <string name="set_cover">Usar como capa</string>
+    <string name="is_cover">Já é a capa</string>
+    <string name="earlier">Mover pra antes</string>
+    <string name="later">Mover pra depois</string>
+    <string name="move">Trocar de pacote</string>
+    <string name="move_title">Mandar pra qual pacote?</string>
+    <string name="sticker_n">Figurinha %1$d</string>
+    <string name="saved_in">Salva em \"%1$s\".</string>
+    <string name="some_failed">Alguns arquivos não deram certo.</string>
+    <string name="gif_cut">Ficaram só os primeiros 10 segundos.</string>
+    <string name="import_title">Importar</string>
+    <string name="import_whatsapp">Do WhatsApp</string>
+    <string name="import_whatsapp_sub">O celular vai abrir a pasta WhatsApp Stickers. Toque em \"Usar esta pasta\". Com muitas figurinhas, pode demorar um pouco pra voltar ao app.</string>
+    <string name="import_wait">Esperando o celular abrir…</string>
+    <string name="import_file">De um arquivo de pacote</string>
+    <string name="import_file_sub">Um .nbs que te mandaram ou o .wastickers de outros apps de figurinha</string>
+    <string name="import_name">Figurinhas do WhatsApp</string>
+    <string name="import_looking">Procurando figurinhas…</string>
+    <string name="import_busy">Importando…</string>
+    <string name="import_pick">Escolha as figurinhas</string>
+    <string name="import_hint">Elas já vêm separadas pelo pacote de origem.</string>
+    <string name="import_more">Aqui estão as %1$d mais recentes, separadas pelo pacote de origem.</string>
+    <string name="import_loose">Avulsas</string>
+    <string name="import_all">Marcar todas</string>
+    <string name="import_none">Desmarcar</string>
+    <string name="backup">Backup</string>
+    <string name="backup_sub">Vai tudo num arquivo só: pacotes, figurinhas e sons. Quando o celular perguntar onde salvar, escolha o Google Drive ou uma pasta.</string>
+    <string name="backup_go">Fazer backup agora</string>
+    <string name="backup_never">Você ainda não fez backup.</string>
+    <string name="backup_last">Último backup: %1$s</string>
+    <string name="backup_busy">Fazendo o backup…</string>
+    <string name="backup_done">Backup feito.</string>
+    <string name="restore">Restaurar um backup</string>
+    <string name="restore_sub">Traz de volta o que falta e não apaga nada</string>
+    <string name="restore_busy">Restaurando…</string>
+    <string name="restore_nothing">Tudo desse backup já está aqui.</string>
+    <string name="your_name">Seu nome</string>
+    <string name="your_name_sub">Aparece como quem fez os pacotes novos. Só sai do celular se você mandar um pacote.</string>
+    <string name="promise_title">Sem enrolação</string>
+    <string name="promise">Sem conta, sem anúncio, sem nada pra comprar. O app nem acessa a internet: suas fotos ficam no seu celular.</string>
+    <string name="credits">Créditos</string>
+    <string name="licenses">Licenças completas</string>
+    <string name="err_open">Não consegui abrir esse arquivo.</string>
+    <string name="err_picture">Não consegui ler essa imagem.</string>
+    <string name="err_video">Não consegui ler esse vídeo.</string>
+    <string name="err_video_long">Escolha um vídeo de até 1 minuto.</string>
+    <string name="err_still_size">Essa figurinha tem detalhe demais e passou do limite do WhatsApp.</string>
+    <string name="err_moving_size">Essa animação passou do limite do WhatsApp. Tente um trecho menor.</string>
+    <string name="err_two_frames">Uma figurinha animada precisa de pelo menos dois quadros.</string>
+    <string name="err_too_long">Uma figurinha animada pode ter no máximo 10 segundos.</string>
+    <string name="err_full">Esse pacote está cheio. Cabem até 30 figurinhas.</string>
+    <string name="err_kind">Não dá pra misturar figurinhas paradas e animadas no mesmo pacote.</string>
+    <string name="err_save">Não deu pra salvar.</string>
+    <string name="err_any">Algo deu errado. Tente de novo.</string>
+    <string name="err_no_sound">Esse arquivo não tem som.</string>
+    <string name="err_sound">Não consegui ler esse áudio.</string>
+    <string name="err_sound_short">Curto demais. Tente pelo menos meio segundo.</string>
+    <string name="err_mic">Não consegui usar o microfone. Tem outro app gravando?</string>
+    <string name="err_mic_no">Sem o microfone não dá pra gravar, mas você pode escolher um áudio do celular.</string>
+    <string name="err_folder">Não consegui abrir essa pasta.</string>
+    <string name="err_no_stickers">Não achei figurinhas nessa pasta. Procure a \"WhatsApp Stickers\".</string>
+    <string name="err_pack_file">Esse arquivo não é um pacote de figurinhas.</string>
+    <string name="err_backup">Esse arquivo não é um backup deste app.</string>
+    <string name="err_backup_save">Não deu pra salvar o backup aí. Tente outro lugar.</string>
+    <string name="merge_keep">Qual deles fica?</string>
+    <string name="merge_keep_sub">O nome e a capa dele continuam.</string>
+    <string name="merge_go">Unificar</string>
+    <string name="merged">Pacotes unificados.</string>
+    <string name="why_full">Cheio</string>
+    <string name="why_moving">Só animadas</string>
+    <string name="why_still">Só paradas</string>
+    <string name="why_room">Vagas: %1$d</string>
+    <string name="language">Idioma</string>
+    <string name="language_phone">Igual ao celular</string>
+    <string name="lock_title">Bloqueio do app</string>
+    <string name="lock_sub">Só abre com a digital, o rosto ou o PIN do celular. Os pacotes que já estão no WhatsApp continuam funcionando lá.</string>
+    <string name="lock_none">Configure primeiro um bloqueio de tela no celular.</string>
+    <string name="lock_prompt">Desbloquear o No Bull Sticker</string>
+    <string name="lock_locked">O No Bull Sticker está bloqueado</string>
+    <string name="lock_open">Desbloquear</string>
+    <string name="border">Borda</string>
+    <string name="layer_picture">Imagem</string>
+    <string name="layer_decoration">Enfeite</string>
+    <string name="layer_picked">%1$s selecionado, %2$d de %3$d</string>
+    <string name="layer_next">Selecionar o próximo item</string>
+    <string name="layer_left">Mover pra esquerda</string>
+    <string name="layer_right">Mover pra direita</string>
+    <string name="layer_up">Mover pra cima</string>
+    <string name="layer_down">Mover pra baixo</string>
+    <string name="pick">Selecionar</string>
+    <string name="pick_all">Selecionar tudo</string>
+    <string name="repeats">Figurinhas repetidas</string>
+    <string name="repeats_short">Repetidas</string>
+    <string name="repeats_find">Procurar repetidas</string>
+    <string name="repeats_looking">Procurando repetidas…</string>
+    <string name="repeats_none">Nenhuma figurinha repetida.</string>
+    <string name="repeats_hint">Marque as que quer apagar. Uma de cada fica desmarcada.</string>
+    <string name="repeats_hint_all">Marque as que quer apagar. As cópias no mesmo pacote já vêm marcadas. As de pacotes diferentes não, porque podem ser de propósito.</string>
+    <string name="repeats_copies">Marcar cópias</string>
+    <string name="repeats_all">Marcar todas as cópias</string>
+    <string name="repeats_no">Desmarcar tudo</string>
+    <string name="repeats_gone">Todas estão marcadas: não vai sobrar nenhuma.</string>
+    <string name="repeats_pick">Escolha o que apagar</string>
+    <string name="order_of">Mudar a ordem de %1$s</string>
+    <string name="move_up">Mover pra cima</string>
+    <string name="move_down">Mover pra baixo</string>
+    <string name="move_top">Mover pro topo</string>
+    <string name="move_bottom">Mover pro fim</string>
+    <string name="pick_stop">Sair da seleção</string>
+    <string name="pick_packs">Escolha os pacotes</string>
+    <string name="move_go">Mover</string>
+    <string name="merge_kinds">Só dá pra unificar pacotes do mesmo tipo: todos parados ou todos animados.</string>
+    <string name="shadow">Sombra</string>
+    <string name="border_size">Tamanho da borda</string>
+    <string name="border_color">Cor da borda: %1$s</string>
+    <string name="shadow_size">Tamanho da sombra</string>
+    <string name="shadow_color">Cor da sombra: %1$s</string>
+    <string name="other_color">Outra cor</string>
+    <string name="hue">Tom</string>
+    <string name="saturation">Intensidade</string>
+    <string name="brightness">Brilho</string>
+    <string name="has_sound">Com som</string>
+    <string-array name="edge_colors">
+        <item>Branco</item>
+        <item>Preto</item>
+        <item>Cinza</item>
+        <item>Vermelho</item>
+        <item>Laranja</item>
+        <item>Amarelo</item>
+        <item>Verde</item>
+        <item>Turquesa</item>
+        <item>Azul-claro</item>
+        <item>Azul</item>
+        <item>Azul-marinho</item>
+        <item>Roxo</item>
+        <item>Rosa</item>
+        <item>Marrom</item>
+    </string-array>
+    <string-array name="effects">
+        <item>Simples</item>
+        <item>Contorno</item>
+        <item>Pop</item>
+        <item>Contorno duplo</item>
+        <item>Com fundo</item>
+    </string-array>
+    <string-array name="inks">
+        <item>Branco</item>
+        <item>Preto</item>
+        <item>Vermelho</item>
+        <item>Amarelo</item>
+        <item>Dourado</item>
+        <item>Doce</item>
+        <item>Neon</item>
+        <item>Verde</item>
+        <item>Céu</item>
+        <item>Rosa</item>
+        <item>Glitch</item>
+        <item>Pastel</item>
+        <item>Anoitecer</item>
+        <item>Pôr do sol</item>
+        <item>Arco-íris</item>
+        <item>Menta</item>
+        <item>Roxo</item>
+    </string-array>
+    <string-array name="emoji_groups">
+        <item>Carinhas</item>
+        <item>Pessoas</item>
+        <item>Animais</item>
+        <item>Comida</item>
+        <item>Diversão</item>
+        <item>Lugares</item>
+        <item>Objetos</item>
+        <item>Símbolos</item>
+        <item>Bandeiras</item>
+    </string-array>
+    <string-array name="deco_groups">
+        <item>Balões</item>
+        <item>Corações e estrelas</item>
+        <item>Acessórios</item>
+        <item>Reações</item>
+        <item>Setas e molduras</item>
+    </string-array>
+    <string-array name="decorations">
+        <item>Balão de fala</item>
+        <item>Balão redondo</item>
+        <item>Balão de pensamento</item>
+        <item>Grito</item>
+        <item>Faixa pra legenda</item>
+        <item>Balão azul</item>
+        <item>Coração vermelho</item>
+        <item>Coração rosa</item>
+        <item>Coração partido</item>
+        <item>Estrela dourada</item>
+        <item>Brilhos</item>
+        <item>Explosão</item>
+        <item>Lua</item>
+        <item>Arco-íris</item>
+        <item>Óculos pixelados</item>
+        <item>Óculos redondos</item>
+        <item>Coroa</item>
+        <item>Chapéu de festa</item>
+        <item>Bigode</item>
+        <item>Orelhas de gato</item>
+        <item>Chifres de touro</item>
+        <item>Bochechas coradas</item>
+        <item>Lágrimas</item>
+        <item>Bravo</item>
+        <item>Gota de suor</item>
+        <item>Interrogação</item>
+        <item>Exclamação</item>
+        <item>Linhas de velocidade</item>
+        <item>Aprovado</item>
+        <item>Proibido</item>
+        <item>Seta</item>
+        <item>Seta curva</item>
+        <item>Círculo vermelho</item>
+        <item>Moldura branca</item>
+        <item>Fita adesiva</item>
+        <item>Faixa</item>
+    </string-array>
+    <plurals name="n_stickers">
+        <item quantity="one">%d figurinha</item>
+        <item quantity="many">%d figurinhas</item>
+        <item quantity="other">%d figurinhas</item>
+    </plurals>
+    <plurals name="imported">
+        <item quantity="one">%d figurinha importada.</item>
+        <item quantity="many">%d figurinhas importadas.</item>
+        <item quantity="other">%d figurinhas importadas.</item>
+    </plurals>
+    <plurals name="restored">
+        <item quantity="one">Backup restaurado: %d figurinha voltou.</item>
+        <item quantity="many">Backup restaurado: %d figurinhas voltaram.</item>
+        <item quantity="other">Backup restaurado: %d figurinhas voltaram.</item>
+    </plurals>
+    <plurals name="import_n">
+        <item quantity="one">Importar %d figurinha</item>
+        <item quantity="many">Importar %d figurinhas</item>
+        <item quantity="other">Importar %d figurinhas</item>
+    </plurals>
+    <plurals name="merge_total">
+        <item quantity="one">O pacote vai ficar com %d figurinha.</item>
+        <item quantity="many">O pacote vai ficar com %d figurinhas.</item>
+        <item quantity="other">O pacote vai ficar com %d figurinhas.</item>
+    </plurals>
+    <plurals name="merge_over">
+        <item quantity="one">Só cabem 30: %d figurinha vai continuar no pacote de origem.</item>
+        <item quantity="many">Só cabem 30: %d figurinhas vão continuar no pacote de origem.</item>
+        <item quantity="other">Só cabem 30: %d figurinhas vão continuar no pacote de origem.</item>
+    </plurals>
+    <plurals name="merged_left">
+        <item quantity="one">Pacotes unificados. %d figurinha não coube e ficou no pacote de origem.</item>
+        <item quantity="many">Pacotes unificados. %d figurinhas não couberam e ficaram no pacote de origem.</item>
+        <item quantity="other">Pacotes unificados. %d figurinhas não couberam e ficaram no pacote de origem.</item>
+    </plurals>
+    <plurals name="moved">
+        <item quantity="one">%d figurinha mudou de pacote.</item>
+        <item quantity="many">%d figurinhas mudaram de pacote.</item>
+        <item quantity="other">%d figurinhas mudaram de pacote.</item>
+    </plurals>
+    <plurals name="packs_picked">
+        <item quantity="one">%d selecionado</item>
+        <item quantity="many">%d selecionados</item>
+        <item quantity="other">%d selecionados</item>
+    </plurals>
+    <plurals name="stickers_picked">
+        <item quantity="one">%d selecionada</item>
+        <item quantity="many">%d selecionadas</item>
+        <item quantity="other">%d selecionadas</item>
+    </plurals>
+    <plurals name="delete_packs">
+        <item quantity="one">Apagar %d pacote?</item>
+        <item quantity="many">Apagar %d pacotes?</item>
+        <item quantity="other">Apagar %d pacotes?</item>
+    </plurals>
+    <!-- Never shown for 0. -->
+    <plurals name="delete_packs_text" tools:ignore="ImpliedQuantity">
+        <item quantity="one">O pacote e todas as figurinhas dele vão sumir pra sempre.</item>
+        <item quantity="many">Os pacotes e todas as figurinhas deles vão sumir pra sempre.</item>
+        <item quantity="other">Os pacotes e todas as figurinhas deles vão sumir pra sempre.</item>
+    </plurals>
+    <plurals name="delete_stickers">
+        <item quantity="one">Apagar %d figurinha?</item>
+        <item quantity="many">Apagar %d figurinhas?</item>
+        <item quantity="other">Apagar %d figurinhas?</item>
+    </plurals>
+    <!-- Never shown for 0. -->
+    <plurals name="delete_stickers_text" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Ela vai sumir pra sempre.</item>
+        <item quantity="many">Elas vão sumir pra sempre.</item>
+        <item quantity="other">Elas vão sumir pra sempre.</item>
+    </plurals>
+    <plurals name="packs_deleted">
+        <item quantity="one">%d pacote apagado.</item>
+        <item quantity="many">%d pacotes apagados.</item>
+        <item quantity="other">%d pacotes apagados.</item>
+    </plurals>
+    <plurals name="stickers_deleted">
+        <item quantity="one">%d figurinha apagada.</item>
+        <item quantity="many">%d figurinhas apagadas.</item>
+        <item quantity="other">%d figurinhas apagadas.</item>
+    </plurals>
+    <plurals name="n_alike">
+        <item quantity="one">%d igual</item>
+        <item quantity="many">%d iguais</item>
+        <item quantity="other">%d iguais</item>
+    </plurals>
+    <plurals name="delete_n">
+        <item quantity="one">Apagar %d figurinha</item>
+        <item quantity="many">Apagar %d figurinhas</item>
+        <item quantity="other">Apagar %d figurinhas</item>
+    </plurals>
+    <plurals name="no_room">
+        <item quantity="one">%d figurinha não coube.</item>
+        <item quantity="many">%d figurinhas não couberam.</item>
+        <item quantity="other">%d figurinhas não couberam.</item>
+    </plurals>
+    <plurals name="imported_packs">
+        <item quantity="one">%1$d figurinha importada em %2$d pacotes.</item>
+        <item quantity="many">%1$d figurinhas importadas em %2$d pacotes.</item>
+        <item quantity="other">%1$d figurinhas importadas em %2$d pacotes.</item>
+    </plurals>
+    <plurals name="import_split">
+        <item quantity="one">Cabem %1$d por pacote: vai virar %2$d pacote.</item>
+        <item quantity="many">Cabem %1$d por pacote: vai virar %2$d pacotes.</item>
+        <item quantity="other">Cabem %1$d por pacote: vai virar %2$d pacotes.</item>
+    </plurals>
+    <plurals name="saved_many">
+        <item quantity="one">Salva em %d pacote.</item>
+        <item quantity="many">Salva em %d pacotes.</item>
+        <item quantity="other">Salva em %d pacotes.</item>
+    </plurals>
+    <string name="canvas">Tela da figurinha</string>
+
+    <string name="face_normal">Normal</string>
+    <string name="face_caption">Legenda</string>
+    <string name="face_meme">Meme</string>
+    <string name="face_elegant">Elegante</string>
+    <string name="face_freehand">Escrita</string>
+    <string name="face_coiny">Redonda</string>
+    <string name="face_balsamiq">Quadrinho</string>
+    <string name="face_monster">Monstro</string>
+    <string name="face_glitch">Glitch</string>
+    <string name="face_groovy">Festa</string>
+    <string name="face_lilita">Cheia</string>
+    <string name="face_jelly">Geleia</string>
+    <string name="face_luckiest">Cartaz</string>
+    <string name="face_thick">Grossa</string>
+    <string name="face_retro">Retrô</string>
+    <string name="face_subway">Grafite</string>
+    <string name="face_italic">Itálica</string>
+    <string name="face_classic">Clássica</string>
+</resources>

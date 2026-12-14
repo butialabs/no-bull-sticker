@@ -1,0 +1,4 @@
+• Procure figurinhas repetidas e apague as cópias
+• Arraste os pacotes pra mudar a ordem
+• Arraste a barra de rolagem pra percorrer as listas
+• Ao importar mais de 30 figurinhas, veja quantos pacotes elas vão formar e se alguma ficou de fora

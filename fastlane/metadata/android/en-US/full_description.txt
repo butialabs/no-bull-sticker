@@ -1,0 +1,22 @@
+Make stickers on your phone and add them to WhatsApp. No account, no ads, no tracking, and no internet permission.
+
+<b>Make</b>
+• Cut people, pets and things out of photos, automatically or by hand
+• Turn videos and GIFs into animated stickers
+• Add text, emoji, decorations and a border with a shadow
+• Give a sticker a sound, recorded or from a file
+
+<b>Organize</b>
+• Make as many packs as you want, with up to 30 stickers each
+• Merge and reorder packs, and move stickers between them
+• Find repeated stickers and delete the copies
+
+<b>Import and share</b>
+• Import stickers from WhatsApp or from .wastickers files
+• Share stickers or whole packs, or save stickers to the gallery
+• Back everything up to one file
+• Lock the app with your fingerprint, face or PIN
+
+WhatsApp needs at least 3 stickers in a pack. Sounds play in recent WhatsApp versions, when someone taps the sticker.
+
+Free software under the GPL-3.0-or-later. Not made or endorsed by WhatsApp.

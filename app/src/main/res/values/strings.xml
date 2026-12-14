@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">No Bull Sticker</string>
+    <string name="tab_packs">Stickers</string>
+    <string name="tab_settings">Settings</string>
+    <string name="make">Make a sticker</string>
+    <string name="new_pack">New pack</string>
+    <string name="moving">Animated</string>
+    <string name="empty_title">Make your first sticker</string>
+    <string name="empty_pack">Empty. Open it to add stickers.</string>
+    <string name="start_photo">Photo</string>
+    <string name="start_photo_sub">Cut out a picture</string>
+    <string name="start_moving">Video</string>
+    <string name="start_moving_sub">GIFs work too</string>
+    <string name="start_words">Words</string>
+    <string name="start_words_sub">Start from text</string>
+    <string name="start_blank">Empty canvas</string>
+    <string name="start_blank_sub">Start from nothing</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="save">Save</string>
+    <string name="create">Create</string>
+    <string name="delete">Delete</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="apply">Apply</string>
+    <string name="tool_photo">Photo</string>
+    <string name="tool_text">Text</string>
+    <string name="tool_emoji">Emoji</string>
+    <string name="tool_stickers">Stickers</string>
+    <string name="tool_moving">Video</string>
+    <string name="tool_sound">Sound</string>
+    <string name="tool_back">Backdrop</string>
+    <string name="tool_shape">Shape</string>
+    <string name="edit_text">Edit text</string>
+    <string name="cut_out">Cut out</string>
+    <string name="no_back">Remove background</string>
+    <string name="forward">Bring forward</string>
+    <string name="backward">Send back</string>
+    <string name="flip">Flip</string>
+    <string name="duplicate">Duplicate</string>
+    <string name="fit">Fit to canvas</string>
+    <string name="size">Size</string>
+    <string name="turn">Turn</string>
+    <string name="type_here">Type your text</string>
+    <string name="pos_left">Left</string>
+    <string name="pos_center">Middle</string>
+    <string name="pos_right">Right</string>
+    <string name="search_emoji">Search emoji</string>
+    <string name="no_emoji">No emoji by that name.</string>
+    <string name="see_through">See-through</string>
+    <string name="use_photo">Use a photo</string>
+    <string name="back_colour">Colour %1$d</string>
+    <string name="shape_title">Choose a shape</string>
+    <string name="shape_hint">Drag to choose the part that shows. Use two fingers to resize.</string>
+    <string name="shape_none">Whole</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_rounded">Rounded</string>
+    <string name="shape_square">Square</string>
+    <string name="shape_heart">Heart</string>
+    <string name="shape_star">Star</string>
+    <string name="shape_hexagon">Hexagon</string>
+    <string name="shape_flower">Flower</string>
+    <string name="cut_ai">Remove background</string>
+    <string name="cut_rect">Rectangle</string>
+    <string name="cut_lasso">Lasso</string>
+    <string name="cut_full">Full</string>
+    <string name="cut_brush">Brush</string>
+    <string name="cut_erase">Erase</string>
+    <string name="cut_hint_rect">Drag a box around the part to keep</string>
+    <string name="cut_hint_lasso">Trace around the part to keep</string>
+    <string name="cut_hint_brush">Paint the parts to keep. What\'s blue stays.</string>
+    <string name="cut_hint_erase">Rub out what you don\'t want</string>
+    <string name="cut_finding">Removing the background…</string>
+    <string name="cut_nothing">Nothing stood out from the background. Try tracing it with the lasso.</string>
+    <string name="cut_small">That outline was too small. Trace a bigger area.</string>
+    <string name="cut_missed">That outline missed the picture. Try again.</string>
+    <string name="brush_size">Brush size</string>
+    <string name="cut_every">Removing the background from every picture…</string>
+    <string name="trim_title">Choose a part</string>
+    <string name="trim_hint">Up to 5 seconds. Drag the ends.</string>
+    <string name="trim_reading">Reading the video…</string>
+    <string name="part_start">Start</string>
+    <string name="part_end">End</string>
+    <string name="seconds">%1$.1fs</string>
+    <string name="sound_title">Sticker sound</string>
+    <string name="sound_video">Use the video\'s sound</string>
+    <string name="sound_record">Record</string>
+    <string name="sound_record_sub">Tap and talk. Up to 10 seconds.</string>
+    <string name="sound_recording">Recording… Tap to stop.</string>
+    <string name="sound_stop">Stop</string>
+    <string name="sound_play">Listen</string>
+    <string name="sound_again">Record again</string>
+    <string name="sound_file">Choose a sound or video</string>
+    <string name="sound_off">Take the sound off</string>
+    <string name="sound_hint">Up to 10 seconds. Drag the ends to choose the part.</string>
+    <string name="sound_where">Position</string>
+    <string name="sound_note">It plays when someone taps the sticker. Needs a recent WhatsApp; on older ones the sticker just stays silent.</string>
+    <string name="sound_reading">Opening the sound…</string>
+    <string name="sound_add">Add a sound</string>
+    <string name="sound_change">Change the sound</string>
+    <string name="sound_saved">Sound saved.</string>
+    <string name="sound_gone">Sound taken off.</string>
+    <string name="share_nbs">For people with No Bull Sticker</string>
+    <string name="share_nbs_sub">A .nbs file with everything: stickers, sounds and cover. They open the file and the pack goes into the app.</string>
+    <string name="share_other">For other sticker apps</string>
+    <string name="share_other_sub">A .wastickers file. It doesn\'t carry the sounds.</string>
+    <string name="offer_title">Add this pack?</string>
+    <string name="offer_yes">Add</string>
+    <string name="opening">Opening…</string>
+    <string name="saving">Saving…</string>
+    <string name="making">Making stickers…</string>
+    <string name="discard_title">Discard edits?</string>
+    <string name="discard_text">All edits will be discarded if you proceed.</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="save_title">Save to which packs?</string>
+    <string name="save_new">Create a new pack</string>
+    <string name="pack_name">Name of the pack</string>
+    <string name="pack_creator">Creator</string>
+    <string name="creator_sub">Chat apps show this under the pack</string>
+    <string name="pack_details">Pack details</string>
+    <string name="kind_still">Still pictures</string>
+    <string name="kind_moving">Moving pictures</string>
+    <string name="delete_pack">Delete this pack?</string>
+    <string name="delete_pack_text">The pack and its stickers will be gone for good.</string>
+    <string name="delete_sticker">Delete this sticker?</string>
+    <string name="delete_sticker_text">It will be gone for good.</string>
+    <string name="add_stickers">Add</string>
+    <string name="add_new">Make a new one</string>
+    <string name="add_new_sub">Opens the editor</string>
+    <string name="add_many">Add many photos</string>
+    <string name="add_many_moving">Add several GIFs</string>
+    <string name="add_many_sub">Up to %1$d at once</string>
+    <string name="add_cut">Remove the background when adding many</string>
+    <string name="to_whatsapp">Add to WhatsApp</string>
+    <string name="whatsapp_few">WhatsApp wants at least 3 stickers in a pack.</string>
+    <string name="whatsapp_none">WhatsApp isn\'t installed on this phone. You can still share the pack as a file.</string>
+    <string name="whatsapp_ok">The pack is in WhatsApp.</string>
+    <string name="whatsapp_no">WhatsApp didn\'t take the pack.</string>
+    <string name="share_pack">Share pack</string>
+    <string name="share">Share</string>
+    <string name="to_gallery">Save to gallery</string>
+    <string name="in_gallery">Saved to your gallery.</string>
+    <string name="edit_copy">Edit a copy</string>
+    <string name="set_cover">Set as cover</string>
+    <string name="is_cover">Is the cover</string>
+    <string name="earlier">Earlier</string>
+    <string name="later">Later</string>
+    <string name="move">Move</string>
+    <string name="move_title">Move to which pack?</string>
+    <string name="sticker_n">Sticker %1$d</string>
+    <string name="saved_in">Saved in \"%1$s\".</string>
+    <string name="some_failed">Some files couldn\'t be added.</string>
+    <string name="gif_cut">Only the first 10 seconds were kept.</string>
+    <string name="import_title">Import</string>
+    <string name="import_whatsapp">From WhatsApp</string>
+    <string name="import_whatsapp_sub">Your phone will open the WhatsApp Stickers folder. Tap \"Use this folder\". With many stickers the phone can take a while to come back here.</string>
+    <string name="import_wait">Waiting for the phone to open it…</string>
+    <string name="import_file">From a pack file</string>
+    <string name="import_file_sub">A .nbs someone sent you, or the .wastickers that other sticker apps share</string>
+    <string name="import_name">WhatsApp stickers</string>
+    <string name="import_looking">Looking for stickers…</string>
+    <string name="import_busy">Importing…</string>
+    <string name="import_pick">Choose the stickers</string>
+    <string name="import_hint">They are sorted by the pack they came from.</string>
+    <string name="import_more">Showing the newest %1$d, sorted by the pack they came from.</string>
+    <string name="import_loose">Loose stickers</string>
+    <string name="import_all">Pick all</string>
+    <string name="import_none">Pick none</string>
+    <string name="backup">Backup</string>
+    <string name="backup_sub">Everything goes in one file: packs, stickers and sounds. When your phone asks where to save it, choose Google Drive or any folder.</string>
+    <string name="backup_go">Back up now</string>
+    <string name="backup_never">No backup yet.</string>
+    <string name="backup_last">Last backup: %1$s</string>
+    <string name="backup_busy">Backing up…</string>
+    <string name="backup_done">Backup done.</string>
+    <string name="restore">Restore a backup</string>
+    <string name="restore_sub">Brings back what\'s missing and deletes nothing</string>
+    <string name="restore_busy">Restoring…</string>
+    <string name="restore_nothing">Everything in that backup is already here.</string>
+    <string name="your_name">Your name</string>
+    <string name="your_name_sub">Shown as the creator of new packs. It stays on this phone unless you send a pack.</string>
+    <string name="promise_title">No bull</string>
+    <string name="promise">No account, no ads, nothing to buy. The app can\'t go online at all: your photos stay on this phone.</string>
+    <string name="credits">Credits</string>
+    <string name="licenses">Full licence texts</string>
+    <string name="err_open">That file could not be opened.</string>
+    <string name="err_picture">That picture could not be read.</string>
+    <string name="err_video">That video could not be read.</string>
+    <string name="err_video_long">Choose a video of up to 1 minute.</string>
+    <string name="err_still_size">This sticker is too detailed for a chat app\'s size limit.</string>
+    <string name="err_moving_size">This animation is too detailed for a chat app\'s size limit. Try a shorter part.</string>
+    <string name="err_two_frames">An animated sticker needs at least two pictures.</string>
+    <string name="err_too_long">An animated sticker can be at most 10 seconds long.</string>
+    <string name="err_full">That pack is full. A pack holds up to 30 stickers.</string>
+    <string name="err_kind">A pack holds either still or animated stickers, not both.</string>
+    <string name="err_save">That could not be saved.</string>
+    <string name="err_any">Something went wrong. Try again.</string>
+    <string name="err_no_sound">There is no sound in that file.</string>
+    <string name="err_sound">That sound could not be read.</string>
+    <string name="err_sound_short">Too short. Try at least half a second.</string>
+    <string name="err_mic">The microphone couldn\'t be used. Is another app recording?</string>
+    <string name="err_mic_no">Without the microphone you can still choose a sound from the phone.</string>
+    <string name="err_folder">That folder could not be opened.</string>
+    <string name="err_no_stickers">No stickers in that folder. Look for \"WhatsApp Stickers\".</string>
+    <string name="err_pack_file">That isn\'t a sticker pack.</string>
+    <string name="err_backup">That isn\'t a backup from this app.</string>
+    <string name="err_backup_save">The backup couldn\'t be saved there. Try another place.</string>
+    <string name="merge_keep">Which one stays?</string>
+    <string name="merge_keep_sub">Its name and cover are kept.</string>
+    <string name="merge_go">Merge</string>
+    <string name="merged">Packs merged.</string>
+    <string name="why_full">Full</string>
+    <string name="why_moving">Moving only</string>
+    <string name="why_still">Still only</string>
+    <string name="why_room">Room left: %1$d</string>
+    <string name="language">Language</string>
+    <string name="language_phone">Same as the phone</string>
+    <string name="lock_title">App lock</string>
+    <string name="lock_sub">Opens only with your phone\'s fingerprint, face or PIN. Packs already in WhatsApp keep working there.</string>
+    <string name="lock_none">Set up a screen lock on your phone first.</string>
+    <string name="lock_prompt">Unlock No Bull Sticker</string>
+    <string name="lock_locked">No Bull Sticker is locked</string>
+    <string name="lock_open">Unlock</string>
+    <string name="border">Border</string>
+    <string name="layer_picture">Picture</string>
+    <string name="layer_decoration">Decoration</string>
+    <string name="layer_picked">%1$s picked, %2$d of %3$d</string>
+    <string name="layer_next">Pick the next item</string>
+    <string name="layer_left">Move left</string>
+    <string name="layer_right">Move right</string>
+    <string name="layer_up">Move up</string>
+    <string name="layer_down">Move down</string>
+    <string name="pick">Select</string>
+    <string name="pick_all">Select all</string>
+    <string name="repeats">Repeated stickers</string>
+    <string name="repeats_short">Repeats</string>
+    <string name="repeats_find">Find repeats</string>
+    <string name="repeats_looking">Looking for repeats…</string>
+    <string name="repeats_none">No repeated stickers.</string>
+    <string name="repeats_hint">Tick the ones to delete. One of each is left unticked.</string>
+    <string name="repeats_hint_all">Tick the ones to delete. Copies inside one pack are ticked already; those in different packs aren\'t, as they may be there on purpose.</string>
+    <string name="repeats_copies">Pick copies</string>
+    <string name="repeats_all">Pick all copies</string>
+    <string name="repeats_no">Unpick all</string>
+    <string name="repeats_gone">All of them are ticked: none will be left.</string>
+    <string name="repeats_pick">Choose what to delete</string>
+    <string name="order_of">Change the order of %1$s</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="move_top">Move to the top</string>
+    <string name="move_bottom">Move to the bottom</string>
+    <string name="pick_stop">Stop selecting</string>
+    <string name="pick_packs">Choose the packs</string>
+    <string name="move_go">Move</string>
+    <string name="merge_kinds">Only packs of the same kind can be merged: all still or all animated.</string>
+    <string name="shadow">Shadow</string>
+    <string name="border_size">Border size</string>
+    <string name="border_color">Border color: %1$s</string>
+    <string name="shadow_size">Shadow size</string>
+    <string name="shadow_color">Shadow color: %1$s</string>
+    <string name="other_color">Another color</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Intensity</string>
+    <string name="brightness">Brightness</string>
+    <string name="has_sound">Has sound</string>
+    <string-array name="edge_colors">
+        <item>White</item>
+        <item>Black</item>
+        <item>Gray</item>
+        <item>Red</item>
+        <item>Orange</item>
+        <item>Yellow</item>
+        <item>Green</item>
+        <item>Turquoise</item>
+        <item>Light blue</item>
+        <item>Blue</item>
+        <item>Navy</item>
+        <item>Purple</item>
+        <item>Pink</item>
+        <item>Brown</item>
+    </string-array>
+    <string-array name="effects">
+        <item>Plain</item>
+        <item>Outline</item>
+        <item>Pop</item>
+        <item>Double outline</item>
+        <item>Box</item>
+    </string-array>
+    <string-array name="inks">
+        <item>White</item>
+        <item>Black</item>
+        <item>Red</item>
+        <item>Yellow</item>
+        <item>Gold</item>
+        <item>Candy</item>
+        <item>Neon</item>
+        <item>Green</item>
+        <item>Sky</item>
+        <item>Pink</item>
+        <item>Glitch</item>
+        <item>Pastel</item>
+        <item>Dusk</item>
+        <item>Sunset</item>
+        <item>Rainbow</item>
+        <item>Mint</item>
+        <item>Purple</item>
+    </string-array>
+    <string-array name="emoji_groups">
+        <item>Smileys</item>
+        <item>People</item>
+        <item>Animals</item>
+        <item>Food</item>
+        <item>Fun</item>
+        <item>Places</item>
+        <item>Objects</item>
+        <item>Symbols</item>
+        <item>Flags</item>
+    </string-array>
+    <string-array name="deco_groups">
+        <item>Bubbles</item>
+        <item>Hearts and stars</item>
+        <item>Wear it</item>
+        <item>Reactions</item>
+        <item>Pointers and frames</item>
+    </string-array>
+    <string-array name="decorations">
+        <item>Speech bubble</item>
+        <item>Round bubble</item>
+        <item>Thought cloud</item>
+        <item>Shout</item>
+        <item>Caption bar</item>
+        <item>Chat blue</item>
+        <item>Red heart</item>
+        <item>Pink heart</item>
+        <item>Broken heart</item>
+        <item>Gold star</item>
+        <item>Sparkles</item>
+        <item>Starburst</item>
+        <item>Moon</item>
+        <item>Rainbow</item>
+        <item>Pixel shades</item>
+        <item>Round glasses</item>
+        <item>Crown</item>
+        <item>Party hat</item>
+        <item>Moustache</item>
+        <item>Cat ears</item>
+        <item>Bull horns</item>
+        <item>Blush</item>
+        <item>Tears</item>
+        <item>Anger mark</item>
+        <item>Sweat drop</item>
+        <item>Question</item>
+        <item>Exclamation</item>
+        <item>Speed lines</item>
+        <item>Approved</item>
+        <item>Nope</item>
+        <item>Arrow</item>
+        <item>Curved arrow</item>
+        <item>Red circle</item>
+        <item>White frame</item>
+        <item>Tape</item>
+        <item>Ribbon</item>
+    </string-array>
+    <plurals name="n_stickers">
+        <item quantity="one">%d sticker</item>
+        <item quantity="other">%d stickers</item>
+    </plurals>
+    <plurals name="imported">
+        <item quantity="one">%d sticker imported.</item>
+        <item quantity="other">%d stickers imported.</item>
+    </plurals>
+    <plurals name="restored">
+        <item quantity="one">Backup restored: %d sticker is back.</item>
+        <item quantity="other">Backup restored: %d stickers are back.</item>
+    </plurals>
+    <plurals name="import_n">
+        <item quantity="one">Import %d sticker</item>
+        <item quantity="other">Import %d stickers</item>
+    </plurals>
+    <plurals name="merge_total">
+        <item quantity="one">The pack will have %d sticker.</item>
+        <item quantity="other">The pack will have %d stickers.</item>
+    </plurals>
+    <plurals name="merge_over">
+        <item quantity="one">A pack holds up to 30: %d sticker will stay where it is.</item>
+        <item quantity="other">A pack holds up to 30: %d stickers will stay where they are.</item>
+    </plurals>
+    <plurals name="merged_left">
+        <item quantity="one">Packs merged. %d sticker didn\'t fit and stayed in its old pack.</item>
+        <item quantity="other">Packs merged. %d stickers didn\'t fit and stayed in their old pack.</item>
+    </plurals>
+    <plurals name="moved">
+        <item quantity="one">%d sticker moved.</item>
+        <item quantity="other">%d stickers moved.</item>
+    </plurals>
+    <plurals name="packs_picked">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="stickers_picked">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="delete_packs">
+        <item quantity="one">Delete %d pack?</item>
+        <item quantity="other">Delete %d packs?</item>
+    </plurals>
+    <plurals name="delete_packs_text">
+        <item quantity="one">The pack and all its stickers will be gone for good.</item>
+        <item quantity="other">The packs and all their stickers will be gone for good.</item>
+    </plurals>
+    <plurals name="delete_stickers">
+        <item quantity="one">Delete %d sticker?</item>
+        <item quantity="other">Delete %d stickers?</item>
+    </plurals>
+    <plurals name="delete_stickers_text">
+        <item quantity="one">It will be gone for good.</item>
+        <item quantity="other">They will be gone for good.</item>
+    </plurals>
+    <plurals name="packs_deleted">
+        <item quantity="one">%d pack deleted.</item>
+        <item quantity="other">%d packs deleted.</item>
+    </plurals>
+    <plurals name="stickers_deleted">
+        <item quantity="one">%d sticker deleted.</item>
+        <item quantity="other">%d stickers deleted.</item>
+    </plurals>
+    <plurals name="n_alike">
+        <item quantity="one">%d alike</item>
+        <item quantity="other">%d alike</item>
+    </plurals>
+    <plurals name="delete_n">
+        <item quantity="one">Delete %d sticker</item>
+        <item quantity="other">Delete %d stickers</item>
+    </plurals>
+    <plurals name="no_room">
+        <item quantity="one">%d sticker didn\'t fit.</item>
+        <item quantity="other">%d stickers didn\'t fit.</item>
+    </plurals>
+    <plurals name="imported_packs">
+        <item quantity="one">%1$d sticker imported in %2$d packs.</item>
+        <item quantity="other">%1$d stickers imported in %2$d packs.</item>
+    </plurals>
+    <plurals name="import_split">
+        <item quantity="one">A pack holds up to %1$d, so these will make %2$d pack.</item>
+        <item quantity="other">A pack holds up to %1$d, so these will make %2$d packs.</item>
+    </plurals>
+    <plurals name="saved_many">
+        <item quantity="one">Saved in %d pack.</item>
+        <item quantity="other">Saved in %d packs.</item>
+    </plurals>
+    <string name="canvas">Canvas</string>
+
+    <string name="face_normal">Normal</string>
+    <string name="face_caption">Caption</string>
+    <string name="face_meme">Meme</string>
+    <string name="face_elegant">Elegant</string>
+    <string name="face_freehand">Freehand</string>
+    <string name="face_coiny">Round</string>
+    <string name="face_balsamiq">Comic</string>
+    <string name="face_monster">Monster</string>
+    <string name="face_glitch">Glitch</string>
+    <string name="face_groovy">Groovy</string>
+    <string name="face_lilita">Plump</string>
+    <string name="face_jelly">Jelly</string>
+    <string name="face_luckiest">Poster</string>
+    <string name="face_thick">Thick</string>
+    <string name="face_retro">Retro</string>
+    <string name="face_subway">Graffiti</string>
+    <string name="face_italic">Italic</string>
+    <string name="face_classic">Classic</string>
+</resources>

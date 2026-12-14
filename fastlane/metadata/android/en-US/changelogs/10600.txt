@@ -1,0 +1,4 @@
+• Find repeated stickers and delete the copies
+• Drag packs to change their order
+• Lists have a scroll bar you can drag
+• Importing more than 30 stickers tells you how many packs they will make, and if any didn't fit
