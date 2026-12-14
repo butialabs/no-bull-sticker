@@ -1,0 +1,3 @@
+• Stickers with sound now play in WhatsApp. If your pack is already there, tap "Add to WhatsApp" again
+• When you trim a video, the preview repeats the part you chose
+• The app tells you when a sticker will be shared without its sound

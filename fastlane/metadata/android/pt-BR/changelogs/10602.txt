@@ -1,0 +1,3 @@
+• Figurinhas com som agora tocam no WhatsApp. Se o seu pacote já está lá, toque em "Adicionar ao WhatsApp" de novo
+• Ao recortar um vídeo, a prévia repete o trecho escolhido
+• O app avisa quando uma figurinha vai ser compartilhada sem som
