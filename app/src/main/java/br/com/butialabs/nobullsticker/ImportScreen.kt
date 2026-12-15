@@ -104,9 +104,38 @@ fun ImportTab(s: AppState) {
             go()
         }
     }
+    var warning by remember { mutableStateOf(false) }
+    if (warning) {
+        val both = remember { StickerProvider.whatsApps(c).size > 1 }
+        fun go(business: Boolean? = null) {
+            warning = false
+            waiting = Ic.CHAT
+            folder.launch(if (business == null) Import.whatsAppFolder(c) else Import.whatsAppFolder(c, business))
+        }
+        AlertDialog(
+            { warning = false },
+            {
+                if (both) Row {
+                    TextButton({ go(false) }) { Text(stringResource(R.string.whatsapp_name)) }
+                    TextButton({ go(true) }) { Text(stringResource(R.string.whatsapp_business_name)) }
+                } else TextButton({ go() }) { Text(stringResource(R.string.import_slow_go)) }
+            },
+            dismissButton = { TextButton({ warning = false }) { Text(stringResource(R.string.cancel)) } },
+            title = { Text(stringResource(R.string.import_slow_title)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.import_slow_text), fontSize = 16.sp)
+                    if (both) Text(stringResource(R.string.import_which), fontSize = 16.sp)
+                    Text(stringResource(R.string.import_dual), color = Ink2, fontSize = 14.sp)
+                }
+            },
+            containerColor = Color.White,
+        )
+    }
     Column(Modifier.fillMaxSize().widthIn(max = 720.dp).verticalScroll(rememberScrollState()).padding(16.dp, 11.dp), Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.import_title), Modifier.padding(bottom = 4.dp).title(), fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
-        From(Ic.CHAT, R.string.import_whatsapp, R.string.import_whatsapp_sub) { folder.launch(Import.whatsAppFolder(c)) }
+        val mine = waiting == Ic.CHAT
+        Choice(Ic.CHAT, stringResource(R.string.import_whatsapp), stringResource(if (mine) R.string.import_wait else R.string.import_whatsapp_sub), waiting == null, mine) { warning = true }
         From(Ic.ZIP, R.string.import_file, R.string.import_file_sub) { file.launch(arrayOf("*/*")) }
         From(Ic.RESTORE, R.string.restore, R.string.restore_sub) { backup.launch(arrayOf("*/*")) }
     }
@@ -159,7 +188,7 @@ private fun FoundPic(f: Found, name: String, modifier: Modifier) {
     Box(modifier.named(name)) { pic?.let { Image(it, null, Modifier.fillMaxSize()) } }
 }
 
-private fun firstPic(load: () -> ByteArray) = attempt { Store.first(load())?.let { Render.limit(it, 192) }?.asImageBitmap() }
+private fun firstPic(load: () -> ByteArray) = attempt { Store.first(load())?.let { Render.limit(it, 256) }?.asImageBitmap() }
 
 @Composable
 private fun BytesPic(key: Any, modifier: Modifier, load: () -> ByteArray) {
@@ -206,19 +235,38 @@ fun ImportScreen(p: ImportPick) {
                     Box(
                         Modifier.aspectRatio(1f).clip(RoundedCornerShape(14.dp)).background(if (on) SoftBlue else PaleBlue)
                             .border(2.dp, if (on) Primary else Color.Transparent, RoundedCornerShape(14.dp))
-                            .toggleable(on, role = Role.Checkbox) { p.flip(f) }.padding(6.dp),
+                            .toggleable(on, role = Role.Checkbox) { p.flip(f) },
                     ) {
                         FoundPic(f, stringResource(R.string.sticker_n, i + 1), Modifier.fillMaxSize())
-                        Tick(on, Modifier.align(Alignment.TopEnd))
+                        Tick(on, Modifier.align(Alignment.TopEnd).padding(4.dp))
                     }
                 }
             }
         } }
         val n = p.on.size
         if (p.split) Split(p.packs, Modifier.fillMaxWidth().padding(16.dp, 8.dp, 16.dp, 0.dp))
+        var asking by remember { mutableStateOf(false) }
         BigButton(
             if (n == 0) stringResource(R.string.import_title) else pluralStringResource(R.plurals.import_n, n, n),
             Modifier.fillMaxWidth().padding(16.dp, 8.dp), Ic.DOWNLOAD, n > 0 && p.app.busy == null,
-        ) { p.use() }
+        ) { asking = true }
+        if (asking) AlertDialog(
+            { asking = false },
+            {
+                TextButton({
+                    asking = false
+                    p.use()
+                }) { Text(stringResource(R.string.import_title)) }
+            },
+            dismissButton = { TextButton({ asking = false }) { Text(stringResource(R.string.cancel)) } },
+            title = { Text(pluralStringResource(R.plurals.import_n, n, n)) },
+            text = {
+                Column {
+                    Text(pluralStringResource(R.plurals.import_confirm, n, n), fontSize = 16.sp)
+                    if (p.split) Split(p.packs, Modifier.padding(top = 8.dp))
+                }
+            },
+            containerColor = Color.White,
+        )
     }
 }

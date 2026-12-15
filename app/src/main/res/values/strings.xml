@@ -166,6 +166,13 @@
     <string name="import_whatsapp">From WhatsApp</string>
     <string name="import_whatsapp_sub">Your phone will open the WhatsApp Stickers folder. Tap \"Use this folder\". With many stickers the phone can take a while to come back here.</string>
     <string name="import_wait">Waiting for the phone to open it…</string>
+    <string name="import_slow_title">Before you start</string>
+    <string name="import_slow_text">With many stickers, importing can take a few minutes. On the next screen, tap Import only once and wait until it finishes, even if it looks stuck.</string>
+    <string name="import_slow_go">Continue</string>
+    <string name="import_which">You have WhatsApp and WhatsApp Business. Pick where to bring stickers from. To get both, import once from each.</string>
+    <string name="import_dual">A duplicated WhatsApp (dual app or second space) can\'t be imported: Android doesn\'t let other apps read its folder.</string>
+    <string name="whatsapp_name" translatable="false">WhatsApp</string>
+    <string name="whatsapp_business_name" translatable="false">WhatsApp Business</string>
     <string name="import_file">From a pack file</string>
     <string name="import_file_sub">A .nbs someone sent you, or the .wastickers that other sticker apps share</string>
     <string name="import_looking">Looking for stickers…</string>
@@ -507,6 +514,14 @@
     <plurals name="import_split">
         <item quantity="one">A pack holds up to %1$d, so these will make %2$d pack.</item>
         <item quantity="other">A pack holds up to %1$d, so these will make %2$d packs.</item>
+    </plurals>
+    <plurals name="import_confirm">
+        <item quantity="one">%d sticker will be imported. With many stickers this can take a few minutes: tap once and wait until it finishes.</item>
+        <item quantity="other">%d stickers will be imported. With many stickers this can take a few minutes: tap once and wait until it finishes.</item>
+    </plurals>
+    <plurals name="n_failed">
+        <item quantity="one">%d sticker couldn\'t be added.</item>
+        <item quantity="other">%d stickers couldn\'t be added.</item>
     </plurals>
     <plurals name="saved_many">
         <item quantity="one">Saved in %d pack.</item>

@@ -36,8 +36,7 @@ object Import {
     const val MOST_PICS = 120
     const val DISK = "com.android.externalstorage.documents"
 
-    fun whatsAppFolder(c: Context): Uri {
-        val business = !StickerProvider.has(c, "com.whatsapp") && StickerProvider.has(c, "com.whatsapp.w4b")
+    fun whatsAppFolder(c: Context, business: Boolean = !StickerProvider.has(c, "com.whatsapp") && StickerProvider.has(c, "com.whatsapp.w4b")): Uri {
         val path = if (business) "Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Stickers"
         else "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers"
         return DocumentsContract.buildDocumentUri(DISK, "primary:$path")
@@ -186,13 +185,16 @@ object Import {
         return l
     }
 
-    fun packs(name: String, author: String, files: List<Piece>, cover: Piece? = null): List<Ready> {
+    fun packs(name: String, author: String, files: List<Piece>, cover: Piece? = null, first: Int = 0): List<Ready> {
         val kinds = files.groupBy { Webp.isMoving(it.pic) }.toSortedMap()
         val parts = kinds.flatMap { (m, l) ->
             var from = 0
             sizes(l.size).map { n -> m to l.subList(from, from + n).also { from += n } }
         }
-        return parts.mapIndexed { i, (m, l) -> Ready(if (i == 0) name.take(Store.NAME_MAX) else "${name.take(Store.NAME_MAX - 4)} ${i + 1}", author.take(Store.NAME_MAX), m, l, cover?.takeIf { it in l }) }
+        return parts.mapIndexed { n, (m, l) ->
+            val i = first + n
+            Ready(if (i == 0) name.take(Store.NAME_MAX) else "${name.take(Store.NAME_MAX - 4)} ${i + 1}", author.take(Store.NAME_MAX), m, l, cover?.takeIf { it in l })
+        }
     }
 
     fun read(c: Context, f: Found): ByteArray = (c.contentResolver.openInputStream(f.uri) ?: throw Plain(R.string.err_open)).use { it.upTo(FILE_MAX) }

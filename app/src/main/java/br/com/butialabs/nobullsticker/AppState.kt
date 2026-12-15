@@ -322,26 +322,51 @@ class AppState(app: Application) : AndroidViewModel(app) {
     fun bringIn(groups: List<Pair<Group, List<Found>>>) = work(R.string.import_busy) { b ->
         val count = groups.sumOf { it.second.size }
         var failed = 0
-        val new = runInterruptible(Dispatchers.IO) {
-            var done = 0
-            val l = groups.flatMap { (g, found) ->
-                val files = found.mapNotNull { f ->
-                    if (Thread.interrupted()) throw InterruptedException()
-                    b.part = ++done / count.toFloat()
-                    attempt { Piece(Import.fit(this@AppState, Import.read(c, f))) }.also { if (it == null) failed++ }
-                }
-                Import.packs(c.nameOr(g.name), g.author, files)
-            }
-            Store.addPacks(l)
+        val new = ArrayList<Pack>()
+        fun done() {
+            val ids = new.map { it.id }
+            val mine = ids.toHashSet()
+            Store.order(ids + Store.packs.map { it.id }.filter { it !in mine })
+            screens.removeAll { it is Screen.Incoming }
+            brought(new.sumOf { it.stickers.size }, new.size, failed)
         }
-        screens.removeAll { it is Screen.Incoming }
-        brought(new.sumOf { it.stickers.size }, new.size, failed)
+        try {
+            runInterruptible(Dispatchers.IO) {
+                var done = 0
+                for ((g, found) in groups) {
+                    val name = c.nameOr(g.name)
+                    val files = ArrayList<Piece>()
+                    var made = 0
+                    fun save(l: List<Piece>) {
+                        val packs = Import.packs(name, g.author, l, first = made)
+                        made += packs.size
+                        new += Store.addPacks(packs)
+                    }
+                    for (f in found) {
+                        if (Thread.interrupted()) throw InterruptedException()
+                        b.part = ++done / count.toFloat()
+                        val piece = attempt { Piece(Import.fit(this@AppState, Import.read(c, f))) }
+                        if (piece == null) failed++ else files += piece
+                        if (files.size == 2 * Store.MOST) {
+                            val full = files.subList(0, Store.MOST)
+                            save(full.toList())
+                            full.clear()
+                        }
+                    }
+                    if (files.isNotEmpty()) save(files)
+                }
+            }
+        } catch (e: CancellationException) {
+            if (new.isNotEmpty()) done()
+            throw e
+        }
+        done()
     }
 
     private fun brought(n: Int, packs: Int, failed: Int = 0, left: Int = 0) {
         tab = 0
         val text = if (packs > 1) c.spoken().resources.getQuantityString(R.plurals.imported_packs, n, n, packs) else many(R.plurals.imported, n)
-        note = listOfNotNull(text, if (failed > 0) c.spoken().getString(R.string.some_failed) else null, out(left)).joinToString(" ")
+        note = listOfNotNull(text, if (failed > 0) many(R.plurals.n_failed, failed) else null, out(left)).joinToString(" ")
     }
 
     fun backup(to: Uri) = work(R.string.backup_busy) { b ->
