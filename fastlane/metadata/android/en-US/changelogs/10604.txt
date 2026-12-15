@@ -1,0 +1,3 @@
+• If you have both WhatsApp and WhatsApp Business, you can choose which one to import to.
+• When importing a large number of stickers, the app notifies you that the process may take a few minutes and indicates how many failed to import.
+• After editing, the sticker pack list returns to the same scroll position.

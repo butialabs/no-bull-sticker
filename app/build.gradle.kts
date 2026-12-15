@@ -17,8 +17,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Literals, because the release workflow reads them. See docs/RELEASING.md.
-        versionCode = 10603
-        versionName = "1.6.3"
+        versionCode = 10604
+        versionName = "1.6.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }

@@ -1,0 +1,3 @@
+• Se você tem WhatsApp e WhatsApp Business, permite escolher qual importar
+• Ao importar muitas figurinhas, o app avisa que pode levar alguns minutos e diz quantas não deram certo.
+• A lista de pacotes volta na mesma posição de rolagem apos editar
