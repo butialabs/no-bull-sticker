@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -102,10 +103,11 @@ private fun Root(s: AppState, a: MainActivity) {
         val style = if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear)
         a.enableEdgeToEdge(style, style)
     }
+    val kept = rememberSaveableStateHolder()
     Box(Modifier.fillMaxSize().background(Color.White)) {
         when (now) {
-            is Screen.Home -> HomeScreen(s, a.lock)
-            is Screen.OnePack -> PackScreen(s, now.id)
+            is Screen.Home -> kept.SaveableStateProvider("home") { HomeScreen(s, a.lock) }
+            is Screen.OnePack -> kept.SaveableStateProvider("pack/${now.id}") { PackScreen(s, now.id) }
             is Screen.Edit -> EditorScreen(now.editor)
             is Screen.Sounds -> SoundScreen(now.pick)
             is Screen.Incoming -> ImportScreen(now.pick)
@@ -137,7 +139,7 @@ private fun Root(s: AppState, a: MainActivity) {
             Column(Modifier.background(Color.White, RoundedCornerShape(20.dp)).padding(28.dp, 24.dp, 28.dp, 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(stringResource(b.what), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = InkColor)
                 Box(Modifier.padding(top = 18.dp, bottom = 10.dp)) {
-                    if (b.part < 0) CircularProgressIndicator() else LinearProgressIndicator({ b.part }, Modifier.width(220.dp))
+                    if (b.part < 0) CircularProgressIndicator() else LinearProgressIndicator({ b.part }, Modifier.width(220.dp), drawStopIndicator = {})
                 }
                 TextButton({ s.stopWork() }) { Text(stringResource(R.string.cancel)) }
             }
