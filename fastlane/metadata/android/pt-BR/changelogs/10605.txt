@@ -1,0 +1,3 @@
+• O menu "Criar figurinha" abre inteiro, mostrando todas as opções de uma vez.
+• No editor, as ferramentas do item selecionado ficam agrupadas com rótulos pequenos, todas à vista, sem rolagem para o lado.
+• Os controles de Tamanho e Girar ficam logo abaixo da imagem.

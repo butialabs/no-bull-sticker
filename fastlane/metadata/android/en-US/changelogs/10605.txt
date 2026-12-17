@@ -1,0 +1,3 @@
+• The "Create sticker" menu opens fully, showing all options at once.
+• In the editor, the tools for the selected item are now grouped under small labels, all in view with no sideways scrolling.
+• The Size and Turn sliders now sit right below the picture.
