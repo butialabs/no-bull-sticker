@@ -51,6 +51,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -304,7 +305,7 @@ fun MakeSheet(s: AppState, pack: String?, shut: () -> Unit) {
         shut()
         if (uri != null) s.edit(pack) { it.open(uri) }
     }
-    ModalBottomSheet(shut, containerColor = Color.White) {
+    ModalBottomSheet(shut, sheetState = rememberModalBottomSheetState(true), containerColor = Color.White) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.make), Modifier.title(), fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Choice(Ic.IMAGE, stringResource(R.string.start_photo), stringResource(R.string.start_photo_sub)) { pick.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }

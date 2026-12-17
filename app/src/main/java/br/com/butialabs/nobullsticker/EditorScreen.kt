@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -147,9 +149,14 @@ fun EditorScreen(e: Editor) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val wide = maxWidth > maxHeight * 1.15f && e.typing == null
             val tall = maxHeight
+            val layer = if (e.panel == null) e.doc[e.sel] else null
+            val sliders = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
             if (wide) {
                 Row(Modifier.fillMaxSize()) {
-                    CanvasView(e, Modifier.weight(1f).fillMaxHeight().padding(8.dp))
+                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                        CanvasView(e, Modifier.weight(1f).fillMaxWidth().padding(8.dp))
+                        layer?.let { LayerSliders(e, it, sliders) }
+                    }
                     Column(Modifier.width(360.dp).fillMaxHeight().background(Night2)) {
                         Column(Modifier.weight(1f)) { Panels(e, pickBehind) }
                         Tools(e, pickPhoto, pickMoving)
@@ -158,8 +165,9 @@ fun EditorScreen(e: Editor) {
             } else {
                 Column(Modifier.fillMaxSize()) {
                     CanvasView(e, Modifier.weight(1f).fillMaxWidth().padding(8.dp))
+                    layer?.let { LayerSliders(e, it, sliders) }
                     val part = when (e.panel) {
-                        null -> if (e.sel != null && e.doc[e.sel] != null) 190.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.2f) else 0.dp
+                        null -> if (layer != null) 204.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.2f) else 0.dp
                         Panel.TEXT -> min(268f, tall.value * 0.56f).dp
                         else -> min(300f, tall.value * 0.45f).dp
                     }
@@ -489,48 +497,73 @@ private fun Mixer(now: Int, slide: Slide, set: (Int) -> (Edge) -> Edge) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LayerPanel(e: Editor, l: Layer) {
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
-            // Half a tool at the edge hints that there are more.
-            val m = Modifier.width(80.dp * LocalDensity.current.fontScale.coerceIn(1f, 2f))
-            @Composable
-            fun Tool(icon: ImageVector, name: String, m: Modifier, go: () -> Unit) = Tool(icon, name, m, lines = 2, go = go)
-            if (l.kind == Kind.TEXT) Tool(Ic.PENCIL, stringResource(R.string.edit_text), m) { e.beginText(l.id) }
-            if (l.kind == Kind.PICTURE) {
-                if (l.frames?.moving == true) Tool(Ic.WAND, stringResource(R.string.no_back), m) { e.cutAgain(l) }
-                else Tool(Ic.SCISSORS, stringResource(R.string.cut_out), m) { e.cutAgain(l) }
-                Tool(Ic.SHAPES, stringResource(R.string.tool_shape), m) { e.pickShape(l) }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gap = 12.dp
+        val w = ((maxWidth - 16.dp - gap) / 4).coerceIn(64.dp, 88.dp)
+        val m = Modifier.width(w)
+
+        @Composable
+        fun Group(name: Int, tools: @Composable () -> Unit) = Column(Modifier.width(w * 2)) {
+            Text(stringResource(name), Modifier.padding(start = 4.dp).title(), Pale, 12.sp, fontWeight = FontWeight.SemiBold)
+            Row { tools() }
+        }
+
+        @Composable
+        fun Tool(icon: ImageVector, name: Int, go: () -> Unit) = Tool(icon, stringResource(name), m, lines = 2, go = go)
+
+        FlowRow(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(8.dp, 8.dp),
+            Arrangement.spacedBy(gap), Arrangement.spacedBy(4.dp),
+        ) {
+            Group(R.string.group_edit) {
+                if (l.kind == Kind.TEXT) Tool(Ic.PENCIL, R.string.edit_text) { e.beginText(l.id) }
+                if (l.kind == Kind.PICTURE) {
+                    if (l.frames?.moving == true) Tool(Ic.WAND, R.string.no_back) { e.cutAgain(l) }
+                    else Tool(Ic.SCISSORS, R.string.cut_out) { e.cutAgain(l) }
+                    Tool(Ic.SHAPES, R.string.tool_shape) { e.pickShape(l) }
+                }
             }
-            Tool(Ic.TRASH, stringResource(R.string.delete), m) { e.change { it.remove(l.id) } }
-            Tool(Ic.COPY, stringResource(R.string.duplicate), m) {
-                val n = l.copy(id = nextId(), x = min(l.x + 24, CANVAS - 10), y = min(l.y + 24, CANVAS - 10))
-                e.change { it.add(n) }
-                e.sel = n.id
+            Group(R.string.group_adjust) {
+                if (l.kind != Kind.TEXT) Tool(Ic.FLIP, R.string.flip) { e.change { d -> d.change(l.id) { it.copy(flipped = !it.flipped) } } }
+                Tool(Ic.FIT, R.string.fit) {
+                    e.change { d -> d.change(l.id) { it.copy(x = CANVAS / 2, y = CANVAS / 2, turn = 0f).sized(fit(it.w, it.h, CANVAS).first / it.w) } }
+                }
             }
-            if (l.kind != Kind.TEXT) Tool(Ic.FLIP, stringResource(R.string.flip), m) { e.change { d -> d.change(l.id) { it.copy(flipped = !it.flipped) } } }
-            Tool(Ic.UP, stringResource(R.string.forward), m) { e.change { it.toFront(l.id) } }
-            Tool(Ic.DOWN, stringResource(R.string.backward), m) { e.change { it.toBack(l.id) } }
-            Tool(Ic.FIT, stringResource(R.string.fit), m) {
-                e.change { d -> d.change(l.id) { it.copy(x = CANVAS / 2, y = CANVAS / 2, turn = 0f).sized(fit(it.w, it.h, CANVAS).first / it.w) } }
+            Group(R.string.group_order) {
+                Tool(Ic.UP, R.string.forward) { e.change { it.toFront(l.id) } }
+                Tool(Ic.DOWN, R.string.backward) { e.change { it.toBack(l.id) } }
+            }
+            Group(R.string.group_layer) {
+                Tool(Ic.COPY, R.string.duplicate) {
+                    val n = l.copy(id = nextId(), x = min(l.x + 24, CANVAS - 10), y = min(l.y + 24, CANVAS - 10))
+                    e.change { it.add(n) }
+                    e.sel = n.id
+                }
+                Tool(Ic.TRASH, R.string.delete) { e.change { it.remove(l.id) } }
             }
         }
-        var before by remember(l.id) { mutableStateOf<Doc?>(null) }
-        fun slide(f: (Layer) -> Layer) {
-            if (before == null) before = e.doc
-            e.doc = e.doc.change(l.id, f)
-        }
-        val done = {
-            before?.let(e::push)
-            before = null
-        }
-        Column(Modifier.padding(horizontal = 16.dp)) {
-            val top = min(l.maxScale, 8f)
-            NightSlider(stringResource(R.string.size), ln(l.scale.coerceIn(MIN_SCALE, top)), ln(MIN_SCALE)..ln(top), "${(l.scale * 100).roundToInt()}%", done) { v -> slide { it.sized(exp(v)) } }
-            val a = ((l.turn + 180) % 360 + 360) % 360 - 180
-            NightSlider(stringResource(R.string.turn), a, -180f..180f, "${a.roundToInt()}°", done) { v -> slide { it.copy(turn = v) } }
-        }
+    }
+}
+
+@Composable
+private fun LayerSliders(e: Editor, l: Layer, modifier: Modifier) {
+    var before by remember(l.id) { mutableStateOf<Doc?>(null) }
+    fun slide(f: (Layer) -> Layer) {
+        if (before == null) before = e.doc
+        e.doc = e.doc.change(l.id, f)
+    }
+    val done = {
+        before?.let(e::push)
+        before = null
+    }
+    Column(modifier) {
+        val top = min(l.maxScale, 8f)
+        NightSlider(stringResource(R.string.size), ln(l.scale.coerceIn(MIN_SCALE, top)), ln(MIN_SCALE)..ln(top), "${(l.scale * 100).roundToInt()}%", done) { v -> slide { it.sized(exp(v)) } }
+        val a = ((l.turn + 180) % 360 + 360) % 360 - 180
+        NightSlider(stringResource(R.string.turn), a, -180f..180f, "${a.roundToInt()}°", done) { v -> slide { it.copy(turn = v) } }
     }
 }
 

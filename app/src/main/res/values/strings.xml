@@ -44,6 +44,10 @@
     <string name="fit">Fit to canvas</string>
     <string name="size">Size</string>
     <string name="turn">Turn</string>
+    <string name="group_edit">Edit</string>
+    <string name="group_adjust">Adjust</string>
+    <string name="group_order">Order</string>
+    <string name="group_layer">Layer</string>
     <string name="type_here">Type your text</string>
     <string name="pos_left">Left</string>
     <string name="pos_center">Middle</string>

@@ -43,6 +43,10 @@
     <string name="fit">Encaixar na tela</string>
     <string name="size">Tamanho</string>
     <string name="turn">Girar</string>
+    <string name="group_edit">Editar</string>
+    <string name="group_adjust">Ajustar</string>
+    <string name="group_order">Ordem</string>
+    <string name="group_layer">Camada</string>
     <string name="type_here">Escreva aqui</string>
     <string name="pos_left">Esquerda</string>
     <string name="pos_center">Centro</string>
